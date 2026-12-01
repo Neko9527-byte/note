@@ -1,0 +1,79 @@
+{
+  "title": "鳄鱼派股市学习站",
+  "description": "从研究公司和市场，到制定交易计划并复盘。以专题串联截图中的原文章节。",
+  "sourceNote": "据 572 张截图文件整理，共 571 张不同画面。IMG_6758 有一张完全重复，IMG_6759 缺失。",
+  "chapters": [
+    {
+      "id": "study-framework",
+      "title": "研究框架与价值判断",
+      "summary": "从第一性原理出发，用多渠道证据拆解公司质地、增长阶段和市场定价。",
+      "file": "./data/study-framework.json"
+    },
+    {
+      "id": "cycle-allocation",
+      "title": "长线周期与配置",
+      "summary": "从价值发现、风格轮动和交易计划出发，理解长线配置在不同市场阶段的决策依据。",
+      "file": "./data/cycle-allocation.json"
+    },
+    {
+      "id": "china-global",
+      "title": "市场生态与宏观传导",
+      "summary": "理解港股、A 股和美股的资金结构，练习把汇率与政策叙事拆成可验证的变量。",
+      "file": "./data/china-global.json"
+    },
+    {
+      "id": "economy-capital",
+      "title": "经济、流动性与筹码",
+      "summary": "从经济数据、资金参与者、估值与风险回报理解市场结构。",
+      "file": "./data/economy-capital.json"
+    },
+    {
+      "id": "funds-and-etf",
+      "title": "ETF、网格与仓位",
+      "summary": "读懂基金净值、份额、折溢价与保有量，并把资金预算带入配置。",
+      "file": "./data/funds-and-etf.json"
+    },
+    {
+      "id": "execution",
+      "title": "交易模式与盘面训练",
+      "summary": "明确主信号和退出规则，再用波段、量价与跟踪表练习一致的判断。",
+      "file": "./data/execution.json"
+    },
+    {
+      "id": "tactical-methods",
+      "title": "趋势与区间",
+      "summary": "区分趋势与震荡，理解有效突破、异常回撤、主升浪与策略取舍。",
+      "file": "./data/tactical-methods.json"
+    },
+    {
+      "id": "market-cycle",
+      "title": "市场共识、周期与主线",
+      "summary": "跟踪预期、行情结构和板块扩散，建立适应不确定性的交易规则。",
+      "file": "./data/market-cycle.json"
+    },
+    {
+      "id": "market-risk",
+      "title": "异常波动与情景推演",
+      "summary": "用情景预案记录极端波动、突发事件和市场下跌时的应对条件。",
+      "file": "./data/market-risk.json"
+    },
+    {
+      "id": "macro-futures",
+      "title": "宏观事件、库存与期指",
+      "summary": "从财政、贸易、库存到市场拥挤和股指期货，区分事实变化与定价变化。",
+      "file": "./data/macro-futures.json"
+    },
+    {
+      "id": "trading-practice",
+      "title": "情绪、盘面与复盘",
+      "summary": "从题材情绪和分时观察建立资金管理与日常复盘流程。",
+      "file": "./data/trading-practice.json"
+    },
+    {
+      "id": "personal-system",
+      "title": "投资、投机与个人体系",
+      "summary": "对照投资与投机的证据，选择学习资料，并把规则写成可检验的计划。",
+      "file": "./data/personal-system.json"
+    }
+  ]
+}
