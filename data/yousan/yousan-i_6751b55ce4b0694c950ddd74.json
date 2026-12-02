@@ -53,7 +53,7 @@
         },
         {
           "type": "image",
-          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/bzdxram4bee4q6.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "src": "./assets/figures/yousan/c73162293433a7302dbbbfea.png",
           "alt": "image/png",
           "width": 448,
           "height": 252,
@@ -61,7 +61,7 @@
         },
         {
           "type": "image",
-          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/wpwx1um4beegxm.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "src": "./assets/figures/yousan/74a87301c018f3c218f0f35b.png",
           "alt": "image/png",
           "width": 448,
           "height": 252,

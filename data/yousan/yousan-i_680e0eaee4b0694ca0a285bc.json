@@ -30,7 +30,7 @@
         },
         {
           "type": "image",
-          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/dcwtnim9zjft5l.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "src": "./assets/figures/yousan/f768c55d28b0efbb38ff6581.png",
           "alt": "image/png",
           "width": 448,
           "height": 252,
@@ -141,7 +141,7 @@
         },
         {
           "type": "image",
-          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/ujeb8fm9zjg5ve.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "src": "./assets/figures/yousan/aa5aff6fcf441d2557a731bd.png",
           "alt": "image/png",
           "id": "content-11"
         },
@@ -172,7 +172,7 @@
         },
         {
           "type": "image",
-          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/6tfb83m9zjgcuw.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "src": "./assets/figures/yousan/a26a94a5dc78a1a916340220.png",
           "alt": "image/png",
           "id": "content-15"
         },
@@ -197,7 +197,7 @@
         },
         {
           "type": "image",
-          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/sk1cb8m9zjgk9u.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "src": "./assets/figures/yousan/f739bc9410199c346c3a5a1f.png",
           "alt": "image/png",
           "id": "content-18"
         },
@@ -221,7 +221,7 @@
         },
         {
           "type": "image",
-          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/qwfbwrm9zjgxsi.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "src": "./assets/figures/yousan/c211fd7d117c752f38cec531.png",
           "alt": "image/png",
           "id": "content-21"
         }

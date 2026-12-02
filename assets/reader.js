@@ -17,7 +17,7 @@ const searchDialog = select('search-dialog');
 const syncDialog = select('sync-dialog');
 const figureDialog = select('figure-dialog');
 const searchInput = select('search-query');
-const courseUrl = new URL('../data/course.json?v=2', import.meta.url);
+const courseUrl = new URL('../data/course.json?v=3', import.meta.url);
 const bookmarksKey = 'gator-course:last-chapter:v1';
 const store = createNotesStore();
 

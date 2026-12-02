@@ -16,7 +16,7 @@
         },
         {
           "type": "image",
-          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/default/cj0kvvo1751029590BR.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "src": "./assets/figures/yousan/0a2a705191a34def8e922d09.png",
           "alt": "image.png",
           "width": 448,
           "height": 252,
@@ -46,7 +46,7 @@
         },
         {
           "type": "image",
-          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/default/cam0jPW1751029590gQ.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "src": "./assets/figures/yousan/eb3488b21de5f413227e1225.png",
           "alt": "image.png",
           "id": "content-5"
         }

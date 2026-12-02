@@ -11,12 +11,7 @@
         },
         {
           "type": "image",
-          "unavailable": true,
-          "id": "content-2"
-        },
-        {
-          "type": "image",
-          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/default/c7rKrrP1740563850dJ.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "src": "./assets/figures/yousan/116682b5c293bfeff1c8c402.png",
           "alt": "image.png",
           "width": 448,
           "height": 252,
@@ -24,12 +19,7 @@
         },
         {
           "type": "image",
-          "unavailable": true,
-          "id": "content-4"
-        },
-        {
-          "type": "image",
-          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/default/c4ylAtk1740563850AC.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "src": "./assets/figures/yousan/33bb68485ccce536b8676e86.png",
           "alt": "image.png",
           "width": 448,
           "height": 252,
