@@ -1,0 +1,195 @@
+{
+  "sections": [
+    {
+      "id": "original",
+      "source": [
+        6841,
+        6846
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "基础复盘流程",
+          "highlight": true,
+          "id": "content-1"
+        },
+        {
+          "type": "p",
+          "text": "1、市场信号量化表（每日复盘文章内容）",
+          "tone": "red",
+          "id": "content-2"
+        },
+        {
+          "type": "p",
+          "text": "文化财经，股指多空持仓，通常16点后更新",
+          "id": "content-3"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/daily-review-6841-993.png",
+          "alt": "原文插图",
+          "width": 1000,
+          "height": 545,
+          "id": "content-4"
+        },
+        {
+          "type": "p",
+          "text": "2、权重情况指数共振、气氛组证券（每日复盘文章内容)",
+          "tone": "red",
+          "id": "content-5"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/daily-review-indices-daily-example.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 1903,
+          "id": "content-6"
+        },
+        {
+          "type": "p",
+          "text": "短线选手，还需要去看，市场高标情况",
+          "tone": "red",
+          "id": "content-7"
+        },
+        {
+          "type": "p",
+          "text": "高标：短期市场涨幅靠前，参与度高，热度高的妖股或者趋势股。",
+          "id": "content-8"
+        },
+        {
+          "type": "p",
+          "text": "(参考性：主板>创业板>科创板，北交所不做参考)",
+          "id": "content-9"
+        },
+        {
+          "type": "p",
+          "text": "高标强势（涨停或大阳线创新高），则代表短线接力情绪良好，题材炒作尚未退潮；反之，高标疲软，则短线情绪面临退潮风险。",
+          "id": "content-10"
+        },
+        {
+          "type": "p",
+          "text": "3、看离岸人民币汇率情况",
+          "tone": "red",
+          "id": "content-11"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/daily-review-6843-1186.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 377,
+          "id": "content-12"
+        },
+        {
+          "type": "p",
+          "text": "4、看一下国债期货，10年期或者30年期",
+          "tone": "red",
+          "id": "content-13"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/daily-review-6843-1683.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 499,
+          "id": "content-14"
+        },
+        {
+          "type": "p",
+          "text": "资讯网站",
+          "tone": "red",
+          "id": "content-15"
+        },
+        {
+          "type": "p",
+          "text": "有时间和精力的，也可以把不加红的也看一遍",
+          "id": "content-16"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/daily-review-6844-669.png",
+          "alt": "原文插图",
+          "width": 1031,
+          "height": 791,
+          "id": "content-17"
+        },
+        {
+          "type": "p",
+          "text": "6、根据以上信息，结合自己的交易体系，进行持仓审视与筛选自选股",
+          "tone": "red",
+          "id": "content-18"
+        },
+        {
+          "type": "p",
+          "text": "持仓审视：",
+          "id": "content-19"
+        },
+        {
+          "type": "p",
+          "text": "1、是否到止盈止损，是否严格执行了策略，如果没有，是因为什么原因。",
+          "id": "content-20"
+        },
+        {
+          "type": "p",
+          "text": "2、当天行情的变化，是否导致了之前的策略失效，如果有，应该如何调整。",
+          "id": "content-21"
+        },
+        {
+          "type": "p",
+          "text": "例：目前持有创业板ETF，原策略是底仓不动拿趋势，有时间就去滚动持仓做T做波段，当下的行情没有导致策略失效，所以无需调整，继续执行。",
+          "id": "content-22"
+        },
+        {
+          "type": "p",
+          "text": "筛选自选股：",
+          "id": "content-23"
+        },
+        {
+          "type": "p",
+          "text": "1、找到有共振的板块",
+          "id": "content-24"
+        },
+        {
+          "type": "p",
+          "text": "2、找到有驱动力的板块（政策、事件、业绩）",
+          "id": "content-25"
+        },
+        {
+          "type": "p",
+          "text": "3、找到符合自身策略的个股，加自选跟踪，并且做出详细策略。",
+          "id": "content-26"
+        },
+        {
+          "type": "p",
+          "text": "例：经过复盘，发现中字头板块有共振，也有大会预期的驱动力，策略是做小趋势股的埋伏，所以选出了5只个股，加自选跟踪。",
+          "id": "content-27"
+        },
+        {
+          "type": "p",
+          "text": "详细策略为：隔天股价回落至分时均价线以下，则进行低吸买进埋伏，止盈为，本金盈利10%；止损为，本金止损为-5%。埋伏时长，上限为5天，5天过后，无论是否到达止盈止损，都离场。同一个板块，持有的个股数量上限为3只。",
+          "id": "content-28"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/daily-review-candlestick-example.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 347,
+          "id": "content-29"
+        },
+        {
+          "type": "p",
+          "text": "总结：以上就是一个基础的复盘流程，一定要遵循自身的交易体系，不可盲目照抄，可以在以上基础框架自己进行增减，从而形成一个自己独有的复盘流程。",
+          "tone": "red",
+          "id": "content-30"
+        },
+        {
+          "type": "p",
+          "text": "免责声明：黑龙江省容维证券数据程序化有限公司的周海峡，其证券执业编号为[A0210625070030]。本评论观点仅供参考，文中所提及个股均为点评与描述，不作为推荐，更不构成任何投资决策的直接依据。投资者如依据本评论进行操作，需自行承担由此产生的全部风险和责任。股市有风险，入市需谨慎。本评论已通过审核流程，审核部门为[深圳分公司合规部]",
+          "id": "content-31"
+        }
+      ]
+    }
+  ]
+}

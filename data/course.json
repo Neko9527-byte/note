@@ -1,79 +1,370 @@
 {
   "title": "鳄鱼派股市学习站",
-  "description": "从研究公司和市场，到制定交易计划并复盘。以专题串联截图中的原文章节。",
-  "sourceNote": "据 572 张截图文件整理，共 571 张不同画面。IMG_6758 有一张完全重复，IMG_6759 缺失。",
+  "description": "按原文顺序阅读，选中文字即可划线或写笔记。",
+  "legacyChapterTitles": {
+    "study-framework": "研究框架与价值判断",
+    "cycle-allocation": "长线周期与配置",
+    "china-global": "市场生态与宏观传导",
+    "economy-capital": "经济、流动性与筹码",
+    "funds-and-etf": "ETF、网格与仓位",
+    "execution": "交易模式与盘面训练",
+    "tactical-methods": "趋势与区间",
+    "market-cycle": "市场共识、周期与主线",
+    "market-risk": "异常波动与情景推演",
+    "macro-futures": "宏观事件、库存与期指",
+    "trading-practice": "情绪、盘面与复盘",
+    "personal-system": "投资、投机与个人体系"
+  },
   "chapters": [
     {
-      "id": "study-framework",
-      "title": "研究框架与价值判断",
-      "summary": "从第一性原理出发，用多渠道证据拆解公司质地、增长阶段和市场定价。",
-      "file": "./data/study-framework.json"
+      "id": "img-6304",
+      "title": "轻资产与重资产",
+      "file": "./data/article-6304.json"
     },
     {
-      "id": "cycle-allocation",
-      "title": "长线周期与配置",
-      "summary": "从价值发现、风格轮动和交易计划出发，理解长线配置在不同市场阶段的决策依据。",
-      "file": "./data/cycle-allocation.json"
+      "id": "img-6310",
+      "title": "【一季度长线自选观察池】",
+      "file": "./data/article-6310.json"
     },
     {
-      "id": "china-global",
-      "title": "市场生态与宏观传导",
-      "summary": "理解港股、A 股和美股的资金结构，练习把汇率与政策叙事拆成可验证的变量。",
-      "file": "./data/china-global.json"
+      "id": "img-6317",
+      "title": "【2月全球配置预案】",
+      "file": "./data/article-6317.json"
     },
     {
-      "id": "economy-capital",
-      "title": "经济、流动性与筹码",
-      "summary": "从经济数据、资金参与者、估值与风险回报理解市场结构。",
-      "file": "./data/economy-capital.json"
+      "id": "img-6331",
+      "title": "第一性原理",
+      "file": "./data/article-6331.json"
     },
     {
-      "id": "funds-and-etf",
-      "title": "ETF、网格与仓位",
-      "summary": "读懂基金净值、份额、折溢价与保有量，并把资金预算带入配置。",
-      "file": "./data/funds-and-etf.json"
+      "id": "img-6343",
+      "title": "A股长线两种风格",
+      "file": "./data/article-6343.json"
     },
     {
-      "id": "execution",
-      "title": "交易模式与盘面训练",
-      "summary": "明确主信号和退出规则，再用波段、量价与跟踪表练习一致的判断。",
-      "file": "./data/execution.json"
+      "id": "img-6349",
+      "title": "港股的生态",
+      "file": "./data/article-6349.json"
     },
     {
-      "id": "tactical-methods",
-      "title": "趋势与区间",
-      "summary": "区分趋势与震荡，理解有效突破、异常回撤、主升浪与策略取舍。",
-      "file": "./data/tactical-methods.json"
+      "id": "img-6358",
+      "title": "动态持仓",
+      "file": "./data/article-6358.json"
     },
     {
-      "id": "market-cycle",
-      "title": "市场共识、周期与主线",
-      "summary": "跟踪预期、行情结构和板块扩散，建立适应不确定性的交易规则。",
-      "file": "./data/market-cycle.json"
+      "id": "img-6367",
+      "title": "人民币的升值与贬值",
+      "file": "./data/article-6367.json"
     },
     {
-      "id": "market-risk",
-      "title": "异常波动与情景推演",
-      "summary": "用情景预案记录极端波动、突发事件和市场下跌时的应对条件。",
-      "file": "./data/market-risk.json"
+      "id": "img-6379",
+      "title": "太阳投资理念",
+      "file": "./data/article-6379.json"
     },
     {
-      "id": "macro-futures",
-      "title": "宏观事件、库存与期指",
-      "summary": "从财政、贸易、库存到市场拥挤和股指期货，区分事实变化与定价变化。",
-      "file": "./data/macro-futures.json"
+      "id": "img-6387",
+      "title": "看估值的两个角度",
+      "file": "./data/article-6387.json"
     },
     {
-      "id": "trading-practice",
-      "title": "情绪、盘面与复盘",
-      "summary": "从题材情绪和分时观察建立资金管理与日常复盘流程。",
-      "file": "./data/trading-practice.json"
+      "id": "img-6399",
+      "title": "“无人问津”到“人声鼎沸”",
+      "file": "./data/article-6399.json"
     },
     {
-      "id": "personal-system",
-      "title": "投资、投机与个人体系",
-      "summary": "对照投资与投机的证据，选择学习资料，并把规则写成可检验的计划。",
-      "file": "./data/personal-system.json"
+      "id": "img-6418",
+      "title": "公司之外的价值",
+      "file": "./data/article-6418.json"
+    },
+    {
+      "id": "img-6431",
+      "title": "信息的收集与分析",
+      "file": "./data/article-6431.json"
+    },
+    {
+      "id": "img-6445",
+      "title": "三种常见的波段策略",
+      "file": "./data/article-6445.json"
+    },
+    {
+      "id": "img-6456",
+      "title": "“肥尾效应”的运用",
+      "file": "./data/article-6456.json"
+    },
+    {
+      "id": "img-6474",
+      "title": "负反馈的衡量",
+      "file": "./data/article-6474.json"
+    },
+    {
+      "id": "img-6483",
+      "title": "长线指数ETF配置产品（使用说明）",
+      "file": "./data/article-6483.json"
+    },
+    {
+      "id": "img-6489",
+      "title": "突发事件如何应对",
+      "file": "./data/article-6489.json"
+    },
+    {
+      "id": "img-6497",
+      "title": "用ETF看资金流向",
+      "file": "./data/article-6497.json"
+    },
+    {
+      "id": "img-6513",
+      "title": "价值发现与价值认同",
+      "file": "./data/article-6513.json"
+    },
+    {
+      "id": "img-6526",
+      "title": "港股ETF简单概括",
+      "file": "./data/article-6526.json"
+    },
+    {
+      "id": "img-6527",
+      "title": "【如果疯牛化的预案】",
+      "file": "./data/article-6527.json"
+    },
+    {
+      "id": "img-6534",
+      "title": "行业和公司的四个生命周期",
+      "file": "./data/article-6534.json"
+    },
+    {
+      "id": "img-6543",
+      "title": "跟踪训练：预期、现实、盘面",
+      "file": "./data/article-6543.json"
+    },
+    {
+      "id": "img-6549",
+      "title": "短线基础选股训练",
+      "file": "./data/article-6549.json"
+    },
+    {
+      "id": "img-6551",
+      "title": "80年代美国兼并潮",
+      "file": "./data/article-6551.json"
+    },
+    {
+      "id": "img-6559",
+      "title": "美股的历史与生态",
+      "file": "./data/article-6559.json"
+    },
+    {
+      "id": "img-6574",
+      "title": "网格交易的保有量",
+      "file": "./data/article-6574.json"
+    },
+    {
+      "id": "img-6580",
+      "title": "海外长期投资策略",
+      "file": "./data/article-6580.json"
+    },
+    {
+      "id": "img-6583",
+      "title": "投机三要素",
+      "file": "./data/article-6583.json"
+    },
+    {
+      "id": "img-6592",
+      "title": "称重机与投票机",
+      "file": "./data/article-6592.json"
+    },
+    {
+      "id": "img-6603",
+      "title": "交易里的加减法",
+      "file": "./data/article-6603.json"
+    },
+    {
+      "id": "img-6608",
+      "title": "趋势策略与区间策略",
+      "file": "./data/article-6608.json"
+    },
+    {
+      "id": "img-6616",
+      "title": "非自然回撤的定义",
+      "file": "./data/article-6616.json"
+    },
+    {
+      "id": "img-6620",
+      "title": "波浪理论的核心",
+      "file": "./data/article-6620.json"
+    },
+    {
+      "id": "img-6628",
+      "title": "挑战与保持",
+      "file": "./data/article-6628.json"
+    },
+    {
+      "id": "img-6632",
+      "title": "流动性的规律",
+      "file": "./data/article-6632.json"
+    },
+    {
+      "id": "img-6638",
+      "title": "大企业与中小企业",
+      "file": "./data/article-6638.json"
+    },
+    {
+      "id": "img-6649",
+      "title": "经济底的形成过程",
+      "file": "./data/article-6649.json"
+    },
+    {
+      "id": "img-6655",
+      "title": "对于投机：风报比＞胜率",
+      "file": "./data/article-6655.json"
+    },
+    {
+      "id": "img-6659",
+      "title": "指数的估值查询",
+      "file": "./data/article-6659.json"
+    },
+    {
+      "id": "img-6663",
+      "title": "基本面的筹码结构",
+      "file": "./data/article-6663.json"
+    },
+    {
+      "id": "img-6665",
+      "title": "资金行为与市场行为",
+      "file": "./data/article-6665.json"
+    },
+    {
+      "id": "img-6671",
+      "title": "股债汇三者关联",
+      "file": "./data/article-6671.json"
+    },
+    {
+      "id": "img-6673",
+      "title": "A股的生态",
+      "file": "./data/article-6673.json"
+    },
+    {
+      "id": "img-6681",
+      "title": "市场共识的含义与运用",
+      "file": "./data/article-6681.json"
+    },
+    {
+      "id": "img-6695",
+      "title": "A股的开会规律",
+      "file": "./data/article-6695.json"
+    },
+    {
+      "id": "img-6702",
+      "title": "大手力量与市场力量",
+      "file": "./data/article-6702.json"
+    },
+    {
+      "id": "img-6712",
+      "title": "大周期的战略",
+      "file": "./data/article-6712.json"
+    },
+    {
+      "id": "img-6722",
+      "title": "主线的分类",
+      "file": "./data/article-6722.json"
+    },
+    {
+      "id": "img-6731",
+      "title": "正确的试错",
+      "file": "./data/article-6731.json"
+    },
+    {
+      "id": "img-6737",
+      "title": "越想预测明天，越想亏钱",
+      "file": "./data/article-6737.json"
+    },
+    {
+      "id": "img-6741",
+      "title": "税改——真正的王牌",
+      "file": "./data/article-6741.json"
+    },
+    {
+      "id": "img-6765",
+      "title": "什么是趋势？什么是势？",
+      "file": "./data/article-6765.json"
+    },
+    {
+      "id": "img-6770",
+      "title": "贸易战与市场的关联",
+      "file": "./data/article-6770.json"
+    },
+    {
+      "id": "img-6777",
+      "title": "矛盾的对立统一",
+      "file": "./data/article-6777.json"
+    },
+    {
+      "id": "img-6784",
+      "title": "库存周期",
+      "file": "./data/article-6784.json"
+    },
+    {
+      "id": "img-6787",
+      "title": "看股指期货持仓与基差",
+      "file": "./data/article-6787.json"
+    },
+    {
+      "id": "img-6789",
+      "title": "交易拥挤度",
+      "file": "./data/article-6789.json"
+    },
+    {
+      "id": "img-6796",
+      "title": "基差的含义与使用",
+      "file": "./data/article-6796.json"
+    },
+    {
+      "id": "img-6803",
+      "title": "炒作情绪周期",
+      "file": "./data/article-6803.json"
+    },
+    {
+      "id": "img-6807",
+      "title": "股市底层逻辑",
+      "file": "./data/article-6807.json"
+    },
+    {
+      "id": "img-6812",
+      "title": "大盘分时信号",
+      "file": "./data/article-6812.json"
+    },
+    {
+      "id": "img-6818",
+      "title": "趋势投机的资金管理",
+      "file": "./data/article-6818.json"
+    },
+    {
+      "id": "img-6829",
+      "title": "长线投资的资金管理",
+      "file": "./data/article-6829.json"
+    },
+    {
+      "id": "img-6841",
+      "title": "基础复盘流程",
+      "file": "./data/article-6841.json"
+    },
+    {
+      "id": "img-6847",
+      "title": "认识投机",
+      "file": "./data/article-6847.json"
+    },
+    {
+      "id": "img-6858",
+      "title": "认识投资",
+      "file": "./data/article-6858.json"
+    },
+    {
+      "id": "img-6862",
+      "title": "经典必读书籍",
+      "file": "./data/article-6862.json"
+    },
+    {
+      "id": "img-6871",
+      "title": "【选择适合自己的交易体系】",
+      "file": "./data/article-6871.json"
     }
   ]
 }

@@ -1,0 +1,517 @@
+{
+  "sections": [
+    {
+      "id": "original",
+      "source": [
+        6317,
+        6330
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "现在是2026.2.5，A股大盘4075，纳斯达克22904。",
+          "id": "content-1"
+        },
+        {
+          "type": "p",
+          "text": "我们刚刚经历了A股春躁行情的上半段，也经历了龙哥的手动降温。",
+          "id": "content-2"
+        },
+        {
+          "type": "p",
+          "text": "遵循大家的意愿和反馈，少写宏观基本面的原因，多写最终的应对策略。",
+          "id": "content-3"
+        },
+        {
+          "type": "p",
+          "text": "1、美股配置预案",
+          "tone": "red",
+          "id": "content-4"
+        },
+        {
+          "type": "p",
+          "text": "2026年美联储降息预期，前紧后松，通胀改善后，会重新开启降息。经济修复和AI发展的叙事仍在继续。激进者做纳斯达克ETF，保守者做标普ETF。",
+          "id": "content-5"
+        },
+        {
+          "type": "p",
+          "text": "2月的预案是看区间震荡，逢低分批配置，可以参考前低、均线，也可以每下跌2%配置一次，是无上限保有量。",
+          "id": "content-6"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/global-allocation-february-6318-404.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 533,
+          "id": "content-7"
+        },
+        {
+          "type": "p",
+          "text": "2、日股配置预案",
+          "tone": "red",
+          "id": "content-8"
+        },
+        {
+          "type": "p",
+          "text": "2026年是标志着日本30年来重新进入通胀型经济的第一年。随着日本国内居民购买力的提升和政府和民间投资的加速增长，内需将进一步恢复。对上市公司监管的强化和经济政策的推进将推动日本企业更积极更有效率的开展投资，从而改善市场对上市公司ROE的预期，带动日本市场整体估值的提升。激进者做日经ETF，保守者做日本东证指数ETF。",
+          "id": "content-9"
+        },
+        {
+          "type": "p",
+          "text": "2月的预案是看震荡上行，逢低分批配置，可以参考前低、均线，也可以每下跌2%配置一次，是无上限保有量。",
+          "id": "content-10"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/global-allocation-february-6318-2086.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 490,
+          "id": "content-11"
+        },
+        {
+          "type": "p",
+          "text": "3、黄金ETF配置预案",
+          "tone": "red",
+          "id": "content-12"
+        },
+        {
+          "type": "p",
+          "text": "最近几个月，央行购金步伐放缓，上涨的主要动力来自散户购买，引起市场的急涨急跌，但中期逻辑还在。",
+          "id": "content-13"
+        },
+        {
+          "type": "p",
+          "text": "2月的预案是看震荡，当出现两周以上的横盘震荡后，再进行分批配置，遵循“买横不买竖”。若没有形成震荡，则继续持有原有的仓位，少数有时间的选手可做网格的波段，是无上限保有量。",
+          "id": "content-14"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/global-allocation-february-6319-1715.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 238,
+          "id": "content-15"
+        },
+        {
+          "type": "p",
+          "text": "4、港股配置预案",
+          "tone": "red",
+          "id": "content-16"
+        },
+        {
+          "type": "p",
+          "text": "海内外市场走弱+流动性预期干扰+小作文",
+          "id": "content-17"
+        },
+        {
+          "type": "p",
+          "text": "短期港股的情绪接近冰点，呈现出越跌越有性价比的状态，南下资金持续流入。",
+          "id": "content-18"
+        },
+        {
+          "type": "p",
+          "text": "(着重强调：港股为高风险高弹性品种，经验不足、风险承受能力较弱的选手，勿碰)",
+          "tone": "red",
+          "id": "content-19"
+        },
+        {
+          "type": "p",
+          "text": "2月的预案是看超跌反弹，互联网ETF、恒生科技ETF，等等。越是持续放量下跌，走V预期越会增强，按照间隔，每下跌-5%、或-3%配置一次，资金量大则间隔小，资金量小则间隔大。若停止放量下跌，走U预期则增强，出现持续一周以上的横盘后，再沿着均线进行配置。是有限保有量，仓位不超过20%。",
+          "id": "content-20"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/global-allocation-february-6320-1425.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 519,
+          "id": "content-21"
+        },
+        {
+          "type": "p",
+          "text": "5、A股配置预案",
+          "tone": "red",
+          "id": "content-22"
+        },
+        {
+          "type": "p",
+          "text": "由于许多选手把高配、中配、低配误解为仓位高低，理解不了确定性和风险回报比的含义，所以不再用高配、中配、低配划分板块。",
+          "id": "content-23"
+        },
+        {
+          "type": "p",
+          "text": "用高风偏和低风偏划分：",
+          "id": "content-24"
+        },
+        {
+          "type": "p",
+          "text": "高风偏对应高风险、高弹性，比如港股。",
+          "tone": "red",
+          "id": "content-25"
+        },
+        {
+          "type": "p",
+          "text": "低风偏对应低风险、低弹性，比如红利。",
+          "tone": "red",
+          "id": "content-26"
+        },
+        {
+          "type": "p",
+          "text": "长线投资经验不足，或者尚未实现稳定盈利的选手，尽量选择低风偏品种。",
+          "id": "content-27"
+        },
+        {
+          "type": "p",
+          "text": "沪深300ETF、中证500ETF（低风偏）",
+          "tone": "red",
+          "id": "content-28"
+        },
+        {
+          "type": "p",
+          "text": "传统与科技占比均衡，500科技稍多一点。",
+          "id": "content-29"
+        },
+        {
+          "type": "p",
+          "text": "2月的预案是看区间震荡，按照间隔，每下跌-1.5%、或-2%配置一次,是无上限保有量，少数有时间的选手可做网格或波段.",
+          "id": "content-30"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/global-allocation-february-6321-1757.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 425,
+          "id": "content-31"
+        },
+        {
+          "type": "p",
+          "text": "红利ETF (低风偏)",
+          "tone": "red",
+          "id": "content-32"
+        },
+        {
+          "type": "p",
+          "text": "在市场震荡或走弱时，具有防御属性，在市场走强时，其中的顺周期煤炭、能源等，又具有进攻属性。整体波动小，可以60日均线下分批买，或者按照间隔，每跌1%加一次。无需频繁波段操作，是无上限保有量，可以只买不卖，持有份额超过1年才不扣分红的税，所以波段和网格选手，也需要有部分仓位是一直不动，避免扣税过多。直到自身有资金需求，或者被过度炒作过于高估后，再做卖出。",
+          "id": "content-33"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/global-allocation-february-6322-1375.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 209,
+          "id": "content-34"
+        },
+        {
+          "type": "p",
+          "text": "自由现金流ETF（低风偏）",
+          "tone": "red",
+          "id": "content-35"
+        },
+        {
+          "type": "p",
+          "text": "弹性比红利稍大，防御属性弱于红利，但进攻属性更强。其中的成分股企业拥有良好的现金流，跨越周期的能力强。可以沿着5日或60日均线附近分批买，或者按照间隔，每跌2%或3%加一次，是无上限保有量，少数有时间的选手可做网格或波段。",
+          "id": "content-36"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/global-allocation-february-6323-404.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 259,
+          "id": "content-37"
+        },
+        {
+          "type": "p",
+          "text": "电力ETF (低风偏）",
+          "tone": "red",
+          "id": "content-38"
+        },
+        {
+          "type": "p",
+          "text": "是典型的跨周期行业，旱涝保收。板块特性上，既有被当作主线炒作的经历（特高压、智能电网、绿色电力），也经常在市场主线不明朗时，当作支线炒作。其中权重为国企央企，有时又会被当做护盘使用。",
+          "id": "content-39"
+        },
+        {
+          "type": "p",
+          "text": "2月预案可以60日均线下分批买，或者按照间隔，每跌1.5%加一次，是有限保有量，仓位不超过20%。",
+          "id": "content-40"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/global-allocation-february-6323-1488.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 270,
+          "id": "content-41"
+        },
+        {
+          "type": "p",
+          "text": "消费ETF（低风偏）",
+          "tone": "red",
+          "id": "content-42"
+        },
+        {
+          "type": "p",
+          "text": "典型的低估值，被错杀误杀的板块，与宏观经济情况高度正相关，2026年国内的宏观预期为低通胀的弱修复，消费板块可以看一波估值修复行情2月预案可以60日均线下分批买，或者按照间隔，每跌2%加一次，是有限保有量，仓位不超过20%。",
+          "id": "content-43"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/global-allocation-february-6324-669.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 253,
+          "id": "content-44"
+        },
+        {
+          "type": "p",
+          "text": "物流ETF（低风偏)",
+          "tone": "red",
+          "id": "content-45"
+        },
+        {
+          "type": "p",
+          "text": "一样是低估值，与宏观经济情况高度正相关，2026年国内的宏观预期为低通胀的弱修复，交通运输和商品运输回暖，物流板块可以看一波估值修复行情。",
+          "id": "content-46"
+        },
+        {
+          "type": "p",
+          "text": "2月预案可以沿着60日或5日均线分批买，或者按照间隔，每跌2%加一次，是有限保有量，仓位不超过20%。",
+          "id": "content-47"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/global-allocation-february-6324-1666.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 179,
+          "id": "content-48"
+        },
+        {
+          "type": "p",
+          "text": "养殖ETF（低风偏）",
+          "tone": "red",
+          "id": "content-49"
+        },
+        {
+          "type": "p",
+          "text": "典型的冷门小众板块，经常走独立，具有防御属性，周期性强。2026年的预期为，出现季节性小趋势行情的概率大，出现大周期行情的概率小，仍需持续跟踪现货市场的供需数据情况。",
+          "id": "content-50"
+        },
+        {
+          "type": "p",
+          "text": "2月预案可以60日均线下分批买，或者按照间隔，每跌2%加一次，是有限保有量，仓位不超过20%。",
+          "id": "content-51"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/global-allocation-february-6325-929.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 236,
+          "id": "content-52"
+        },
+        {
+          "type": "p",
+          "text": "保险行业（低风偏）",
+          "tone": "red",
+          "id": "content-53"
+        },
+        {
+          "type": "p",
+          "text": "资本市场的走强，叠加保费的回暖，2026 2026年保险行业有估值修复的行情预期。没有ETF，可以找1-2个保险公司进行配置。",
+          "id": "content-54"
+        },
+        {
+          "type": "p",
+          "text": "2月预案可以沿着60日或5日均线分批买，或者按照间隔，每跌2%加一次，是有限保有量，仓位不超过20%。",
+          "id": "content-55"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/global-allocation-february-6325-1828.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 354,
+          "id": "content-56"
+        },
+        {
+          "type": "p",
+          "text": "中证1000ETF、创业板ETF（高风偏）",
+          "id": "content-57"
+        },
+        {
+          "type": "p",
+          "text": "成分股多属于宏大叙事，与市场短线情绪关联度高，弹性大，风险也大。",
+          "id": "content-58"
+        },
+        {
+          "type": "p",
+          "text": "2月的预案是看区间震荡，按照间隔，每下跌-2%、或-3%配置一次，少数有时间的选手可做网格或波段。是有限保有量，仓位不超过20%。",
+          "id": "content-59"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/global-allocation-february-6326-1043.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 423,
+          "id": "content-60"
+        },
+        {
+          "type": "p",
+          "text": "芯片ETF、科创50ETF（高风偏）",
+          "id": "content-61"
+        },
+        {
+          "type": "p",
+          "text": "宏大叙事的典型代表、AI概念集中的指数，与海外股市、流动性关联度高，弹性大，风险也大。2026年AI的全球性行情依然没有结束，宏大叙事继续。",
+          "id": "content-62"
+        },
+        {
+          "type": "p",
+          "text": "2月的预案是看区间震荡，后续有反弹修复，沿着60日或5日均线分批买，或者按照间隔，每下跌-2%、或-3%配置一次，少数有时间的选手可做网格或波段。是有限保有量，仓位不超过20%。",
+          "id": "content-63"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/global-allocation-february-6327-663.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 418,
+          "id": "content-64"
+        },
+        {
+          "type": "p",
+          "text": "有色金属ETF、化工ETF（高风偏）",
+          "id": "content-65"
+        },
+        {
+          "type": "p",
+          "text": "估值修复的典型代表，已经走了一波修复大行情，后续调整后，还会继续。",
+          "id": "content-66"
+        },
+        {
+          "type": "p",
+          "text": "2月的预案是看区间震荡，后续有反弹修复，沿着60日或5日均线分批买，或者按照间隔，每下跌-2%、或-3%配置一次，少数有时间的选手可做网格或波段。是有限保有量，仓位不超过20%。",
+          "id": "content-67"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/global-allocation-february-6327-1825.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 357,
+          "id": "content-68"
+        },
+        {
+          "type": "p",
+          "text": "创新药ETF（高风偏）",
+          "id": "content-69"
+        },
+        {
+          "type": "p",
+          "text": "低估值，且具有宏大叙事潜力的行业，创新药出海和技术的革新，2026年行业预期景气度提升。弹性大，风险也大。",
+          "id": "content-70"
+        },
+        {
+          "type": "p",
+          "text": "2月预案可以60日均线下分批买，或者按照间隔，每跌2%加一次，是有限保有量，仓位不超过20%。",
+          "id": "content-71"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/global-allocation-february-6328-1051.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 226,
+          "id": "content-72"
+        },
+        {
+          "type": "p",
+          "text": "光伏ETF、房地产ETF（高风偏）",
+          "id": "content-73"
+        },
+        {
+          "type": "p",
+          "text": "两个同属于困境反转、弹性大，周期性强，且及其吃政策的行业。弹性大，风险也大。光伏十分依赖出口，国际关系影响大，地产十分依赖国内经济情况，在2026年两者都有困境反转的预期，预期差强，但不确定性大。",
+          "id": "content-74"
+        },
+        {
+          "type": "p",
+          "text": "2月的预案是看区间震荡，沿着60日或5日均线分批买，或者按照间隔，每下跌-2%、或-3%配置一次，少数有时间的选手可做网格或波段。是有限保有量，仓位不超过20%。",
+          "id": "content-75"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/global-allocation-february-6329-667.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 408,
+          "id": "content-76"
+        },
+        {
+          "type": "p",
+          "text": "证券ETF（高风偏）",
+          "id": "content-77"
+        },
+        {
+          "type": "p",
+          "text": "典型的低估值、确定性强、但被当作压盘工具的行业。弹性大，风险也大。",
+          "id": "content-78"
+        },
+        {
+          "type": "p",
+          "text": "有压盘的存在，右侧的胜率大大降低，左侧做低成本，能避免被龙哥甩出去。",
+          "id": "content-79"
+        },
+        {
+          "type": "p",
+          "text": "2月预案可以60日均线下分批买，或者按照间隔，每跌2%加一次，是有限保有量，仓位不超过20%。",
+          "id": "content-80"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/global-allocation-february-6329-1843.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 339,
+          "id": "content-81"
+        },
+        {
+          "type": "p",
+          "text": "总结：2月海内外市场，长线投资都是逢低配置，播种的季节，短期无大的波动，如遇到黑天鹅或者利空小作文造成急跌大跌，要珍惜捡带血筹码的机会。再次强调，品种的配置，一定要选择与自身风险偏好符合的品种。长线投资经验不足，或者尚未实现稳定盈利的选手，尽量选择低风偏品种。",
+          "tone": "red",
+          "id": "content-82"
+        },
+        {
+          "type": "p",
+          "text": "操作上选择高风偏+低风偏配置组合，风险承受能力高的可以选择3高+2低，且每个方向不超过2层，重仓破产警告",
+          "tone": "red",
+          "id": "content-83"
+        },
+        {
+          "type": "p",
+          "text": "风险承受能力低的，预期也要降低，选择3低或4低加2高或1高，每个方向不超过两层，重仓破产警告",
+          "tone": "red",
+          "id": "content-84"
+        },
+        {
+          "type": "p",
+          "text": "海外波动风偏大，如果配置做好预期管理。以上均为长线投资预案，切勿与短线投机混淆。",
+          "tone": "red",
+          "id": "content-85"
+        },
+        {
+          "type": "p",
+          "text": "免责声明：黑龙江省容维证券数据程序化有限公司的周海峡，其证券执业编号为「A021062507002011本诊观占位什弁",
+          "id": "content-86"
+        }
+      ]
+    }
+  ]
+}

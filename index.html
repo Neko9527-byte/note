@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f7f8f4">
-  <meta name="description" content="鳄鱼派股市学习笔记，按章节阅读、划线与记笔记。">
+  <meta name="description" content="阅读鳄鱼派原文，划线并写下笔记。">
   <title>鳄鱼派学习站</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/reader.css">
@@ -22,8 +22,8 @@
         <span class="brand-name">鳄鱼派<span>学习站</span></span>
       </a>
       <div class="topbar-actions">
-        <button class="search-button" id="open-search" type="button" aria-haspopup="dialog">
-          <span class="icon icon-search" aria-hidden="true"></span><span>搜索课程</span><kbd>Ctrl K</kbd>
+        <button class="search-button" id="open-search" type="button" aria-haspopup="dialog" aria-label="搜索文章">
+          <span class="icon icon-search" aria-hidden="true"></span><span>搜索文章</span><kbd>Ctrl K</kbd>
         </button>
         <button class="sync-button" id="open-sync" type="button" aria-haspopup="dialog" aria-label="笔记同步设置">
           <span class="sync-indicator" aria-hidden="true"></span><span id="sync-status">仅本机</span>
@@ -33,19 +33,19 @@
   </header>
 
   <div class="reader-layout">
-    <aside id="chapter-pane" class="chapter-pane side-pane" aria-label="课程目录">
+    <aside id="chapter-pane" class="chapter-pane side-pane" aria-label="文章目录">
       <div class="side-heading">
-        <div><h2>课程目录</h2><p id="chapter-total"></p></div>
-        <button class="icon-button drawer-close" type="button" data-close-drawer aria-label="关闭课程目录">×</button>
+        <div><h2>文章目录</h2><p id="chapter-total"></p></div>
+        <button class="icon-button drawer-close" type="button" data-close-drawer aria-label="关闭文章目录">×</button>
       </div>
-      <nav id="chapter-list" class="chapter-list" aria-label="章节"></nav>
+      <nav id="chapter-list" class="chapter-list" aria-label="文章"></nav>
     </aside>
 
     <main class="reading-column" id="main-content">
       <article id="article" class="article" aria-busy="true" tabindex="-1">
-        <p class="load-message" role="status">正在加载课程…</p>
+        <p class="load-message" role="status">正在加载文章…</p>
       </article>
-      <nav id="chapter-pagination" class="chapter-pagination" aria-label="相邻章节" hidden></nav>
+      <nav id="chapter-pagination" class="chapter-pagination" aria-label="相邻文章" hidden></nav>
       <footer id="course-source-note" class="course-source-note" hidden></footer>
     </main>
 
@@ -55,7 +55,7 @@
         <button class="icon-button drawer-close" type="button" data-close-drawer aria-label="关闭划线与笔记">×</button>
       </div>
       <div id="note-filters" class="note-filters" role="group" aria-label="笔记范围">
-        <button type="button" data-scope="chapter" aria-pressed="true">本章</button>
+        <button type="button" data-scope="chapter" aria-pressed="true">本文</button>
         <button type="button" data-scope="all" aria-pressed="false">全部</button>
       </div>
       <div id="note-list" class="note-list">
@@ -76,11 +76,22 @@
   </div>
 
   <dialog id="search-dialog" class="modal search-dialog" aria-labelledby="search-title">
-    <div class="modal-heading"><h2 id="search-title">搜索课程</h2><button type="button" class="icon-button" data-close-dialog aria-label="关闭搜索">×</button></div>
+    <div class="modal-heading"><h2 id="search-title">搜索文章</h2><button type="button" class="icon-button" data-close-dialog aria-label="关闭搜索">×</button></div>
     <label class="sr-only" for="search-query">搜索正文和目录</label>
     <input id="search-query" type="search" placeholder="输入关键词，例如成交量" autocomplete="off">
     <p id="search-status" class="dialog-meta" aria-live="polite"></p>
     <ul id="search-results" class="search-results"></ul>
+  </dialog>
+
+  <dialog id="figure-dialog" class="modal figure-dialog" aria-labelledby="figure-dialog-title">
+    <div class="modal-heading">
+      <h2 id="figure-dialog-title">查看插图</h2>
+      <div class="figure-actions">
+        <button id="figure-zoom" type="button" class="secondary-button" aria-pressed="false">放大</button>
+        <button type="button" class="icon-button" data-close-dialog aria-label="关闭插图">×</button>
+      </div>
+    </div>
+    <div class="figure-scroll" id="figure-scroll"><img id="figure-large" alt=""></div>
   </dialog>
 
   <dialog id="note-dialog" class="modal" aria-labelledby="note-title">

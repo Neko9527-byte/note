@@ -11,6 +11,7 @@ const selectionMenu = select('selection-menu');
 const noteDialog = select('note-dialog');
 const searchDialog = select('search-dialog');
 const syncDialog = select('sync-dialog');
+const figureDialog = select('figure-dialog');
 const searchInput = select('search-query');
 const courseUrl = new URL('../data/course.json', import.meta.url);
 const bookmarksKey = 'gator-course:last-chapter:v1';
@@ -36,6 +37,7 @@ let authBusy = false;
 let editorDeleteArmed = false;
 const chapterLoads = new Map();
 const searchIndex = new Map();
+const articlesById = new Map();
 const indexedChapters = new Set();
 
 function showToast(message) {
@@ -85,14 +87,11 @@ function renderError(message, retry) {
 }
 
 function renderChapterList() {
-  select('chapter-total').textContent = '共 ' + course.chapters.length + ' 章';
-  const links = course.chapters.map((chapter, index) => {
-    const link = element('a', 'chapter-link');
+  select('chapter-total').textContent = '共 ' + course.chapters.length + ' 篇';
+  const links = course.chapters.map((chapter) => {
+    const link = element('a', 'chapter-link', chapter.title);
     link.href = routeLink(chapter.id);
     link.dataset.chapter = chapter.id;
-    const number = element('span', 'chapter-order', String(index + 1).padStart(2, '0'));
-    number.setAttribute('aria-hidden', 'true');
-    link.append(number, element('span', '', chapter.title));
     return link;
   });
   chapterList.replaceChildren(...links);
@@ -107,8 +106,8 @@ function updateCurrentChapter(id) {
 
 function renderPagination(index) {
   const items = [
-    { position: index - 1, direction: 'prev', label: '上一章' },
-    { position: index + 1, direction: 'next', label: '下一章' },
+    { position: index - 1, direction: 'prev', label: '上一篇' },
+    { position: index + 1, direction: 'next', label: '下一篇' },
   ];
   const links = [];
   for (const item of items) {
@@ -160,6 +159,9 @@ async function openRoute(route, { focus = false, reset = false } = {}) {
   const selectedIndex = course.chapters.findIndex((chapter) => chapter.id === id);
   const index = Math.max(0, selectedIndex);
   const chapter = course.chapters[index];
+  if (route.chapterId && selectedIndex === -1) {
+    history.replaceState(null, '', routeLink(chapter.id));
+  }
   const version = ++routeVersion;
   const sameChapter = chapterView && currentChapter?.id === chapter.id;
   if (!sameChapter) {
@@ -171,20 +173,20 @@ async function openRoute(route, { focus = false, reset = false } = {}) {
     rememberChapter(chapter.id);
     document.title = chapter.title + ' · 鳄鱼派学习站';
     article.setAttribute('aria-busy', 'true');
-    article.replaceChildren(element('p', 'load-message', '正在加载本章…'));
+    article.replaceChildren(element('p', 'load-message', '正在加载本文…'));
     pagination.hidden = true;
     renderNotes(true);
     try {
       const detail = await detailFor(chapter);
       if (version !== routeVersion) return null;
-      chapterView = buildChapter(course, chapter, detail, index);
+      chapterView = buildChapter(chapter, detail);
       article.replaceChildren(chapterView.content);
       article.setAttribute('aria-busy', 'false');
       renderPagination(index);
       renderNotes(true);
     } catch (error) {
       if (version !== routeVersion) return null;
-      renderError('本章暂时无法打开，请重试。', () => { void openRoute(route, { focus, reset: true }); });
+      renderError('本文暂时无法打开，请重试。', () => { void openRoute(route, { focus, reset: true }); });
       return null;
     }
   }
@@ -213,27 +215,33 @@ function renderNotes(force = false) {
   const written = list.filter((note) => note.note).length;
   select('notes-count').textContent = list.length ? list.length + ' 条划线 · ' + written + ' 条笔记' : '暂无记录';
   const count = select('mobile-note-count');
-  count.hidden = !highlights.length;
-  count.textContent = highlights.length;
+  count.hidden = !notes.length;
+  count.textContent = notes.length;
   for (const button of select('note-filters').querySelectorAll('button')) {
     button.setAttribute('aria-pressed', String(button.dataset.scope === noteScope));
   }
 
   if (!list.length) {
-    noteList.replaceChildren(element('p', 'empty-notes', '选中正文中的文字，即可划线或写笔记。'));
+    const message = notes.length ? '本文还没有划线，可在“全部”中查看其他笔记。'
+      : '选中正文中的文字，即可划线或写笔记。';
+    noteList.replaceChildren(element('p', 'empty-notes', message));
     return;
   }
 
   const cards = list.map((note) => {
     const card = element('article', 'note-card');
     card.dataset.color = noteColor(note.color);
+    const source = articlesById.get(note.chapterId);
     if (noteScope === 'all') {
-      const title = course?.chapters.find((chapter) => chapter.id === note.chapterId)?.title;
-      if (title) card.append(element('p', 'note-card-meta', title));
+      const title = source?.title || note.chapterTitle || course?.legacyChapterTitles?.[note.chapterId];
+      const label = source ? title : [title, '旧版笔记 · 未定位'].filter(Boolean).join(' · ');
+      card.append(element('p', 'note-card-meta', label));
     }
-    const quote = element('button', 'note-card-quote', note.quote || '查看划线');
-    quote.type = 'button';
-    quote.addEventListener('click', () => { void goToNote(note); });
+    const quote = element(source ? 'button' : 'p', source ? 'note-card-quote' : 'note-card-quote is-unlocated', note.quote || '查看划线');
+    if (source) {
+      quote.type = 'button';
+      quote.addEventListener('click', () => { void goToNote(note); });
+    }
     card.append(quote);
     if (note.note) card.append(element('p', 'note-card-text', note.note));
     const actions = element('div', 'note-card-actions');
@@ -248,6 +256,7 @@ function renderNotes(force = false) {
 }
 
 async function goToNote(note) {
+  if (!articlesById.has(note.chapterId)) return;
   closeDrawer(false);
   const chapter = await go(note.chapterId, note.sectionId, note.start?.blockId);
   if (!chapter || !chapterView || chapter.id !== note.chapterId) return;
@@ -266,9 +275,10 @@ async function goToNote(note) {
 }
 
 function getSelectedText() {
-  return currentChapter && chapterView
-    ? readSelection(window.getSelection(), chapterView.units, article, currentChapter.id)
-    : null;
+  if (!currentChapter || !chapterView) return null;
+  const result = readSelection(window.getSelection(), chapterView.units, article, currentChapter.id);
+  if (result) result.anchor.chapterTitle = currentChapter.title;
+  return result;
 }
 
 function placeSelectionMenu(result) {
@@ -334,6 +344,24 @@ function saveHighlight(anchor) {
   }
 }
 
+function openFigure(button) {
+  const image = button.querySelector('img');
+  const large = select('figure-large');
+  large.src = image.currentSrc || image.src;
+  large.alt = image.alt;
+  setFigureZoom(false);
+  figureDialog.showModal();
+}
+
+function setFigureZoom(enabled) {
+  const scroll = select('figure-scroll');
+  scroll.toggleAttribute('data-zoomed', enabled);
+  if (!enabled) scroll.scrollTo(0, 0);
+  const zoom = select('figure-zoom');
+  zoom.setAttribute('aria-pressed', String(enabled));
+  zoom.textContent = enabled ? '适合窗口' : '放大';
+}
+
 function selectMark(mark) {
   if (window.getSelection() && !window.getSelection().isCollapsed) return;
   const note = store.list(currentChapter?.id).find((item) => item.id === mark.dataset.noteId);
@@ -356,6 +384,10 @@ function openDrawer(id, opener) {
   select(id === 'chapter-pane' ? 'notes-pane' : 'chapter-pane').inert = true;
   resetSelection();
   panel.querySelector('[data-close-drawer]').focus();
+  const current = panel.querySelector('[aria-current="page"]');
+  if (current && current.getBoundingClientRect().bottom > panel.getBoundingClientRect().bottom) {
+    panel.scrollTop += current.getBoundingClientRect().top - panel.getBoundingClientRect().top - 66;
+  }
 }
 
 function closeDrawer(restore = true) {
@@ -395,12 +427,12 @@ function renderSearch() {
   const results = select('search-results');
   const status = select('search-status');
   if (!query) {
-    status.textContent = '搜索章节标题、小节与正文。';
+    status.textContent = '搜索文章标题与正文。';
     results.replaceChildren();
     return;
   }
   if (!course) {
-    status.textContent = '课程目录尚未加载。';
+    status.textContent = '文章目录尚未加载。';
     return;
   }
   const matches = [...searchIndex.values()].flat()
@@ -410,8 +442,8 @@ function renderSearch() {
   const remain = course.chapters.length - indexedChapters.size;
   const counts = display.length < matches.length ? '显示前 ' + display.length + ' 条，共 ' + matches.length + ' 处匹配' : matches.length + ' 处匹配';
   status.textContent = remain > 0 && searchLoad ? counts + '，正在载入正文…'
-    : !matches.length ? '没有找到匹配的内容' + (searchFailures ? '，部分章节暂未载入。' : '。')
-      : counts + (searchFailures ? '，部分章节暂未载入。' : '。');
+    : !matches.length ? '没有找到匹配的内容' + (searchFailures ? '，部分文章暂未载入。' : '。')
+      : counts + (searchFailures ? '，部分文章暂未载入。' : '。');
   results.replaceChildren(...display.map((entry) => {
     const li = element('li');
     const link = element('a');
@@ -506,6 +538,11 @@ select('write-note').addEventListener('click', () => {
 });
 
 article.addEventListener('click', (event) => {
+  const figure = event.target.closest('[data-open-figure]');
+  if (figure) {
+    openFigure(figure);
+    return;
+  }
   const mark = event.target.closest('.reading-mark');
   if (!mark) return;
   if (window.getSelection()?.isCollapsed) event.preventDefault();
@@ -517,6 +554,11 @@ article.addEventListener('keydown', (event) => {
   event.preventDefault();
   selectMark(mark);
 });
+
+select('figure-zoom').addEventListener('click', (event) => {
+  setFigureZoom(event.currentTarget.getAttribute('aria-pressed') !== 'true');
+});
+figureDialog.addEventListener('close', () => select('figure-large').removeAttribute('src'));
 
 select('note-form').addEventListener('submit', (event) => {
   event.preventDefault();
@@ -653,9 +695,10 @@ renderSync(store.getState());
 async function init() {
   try {
     const manifest = await loadJson(courseUrl);
-    if (!Array.isArray(manifest.chapters) || !manifest.chapters.length) throw new Error('课程没有可用章节');
+    if (!Array.isArray(manifest.chapters) || !manifest.chapters.length) throw new Error('没有可用文章');
     course = manifest;
     for (const chapter of course.chapters) {
+      articlesById.set(chapter.id, chapter);
       searchIndex.set(chapter.id, makeChapterIndex(chapter, null));
     }
     renderChapterList();
@@ -664,7 +707,7 @@ async function init() {
     sourceNote.hidden = !course.sourceNote;
     await openRoute(readRoute());
   } catch (error) {
-    renderError('课程暂时无法加载，请重试。', init);
+    renderError('文章暂时无法加载，请重试。', init);
   }
 }
 

@@ -1,0 +1,158 @@
+{
+  "sections": [
+    {
+      "id": "original",
+      "source": [
+        6665,
+        6670
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "资金行为=放量的急涨急跌",
+          "tone": "red",
+          "id": "content-1"
+        },
+        {
+          "type": "p",
+          "text": "市场行为=缩量的慢涨慢跌",
+          "tone": "red",
+          "id": "content-2"
+        },
+        {
+          "type": "p",
+          "text": "资金行为的参与者=大资金（游资或机构)",
+          "tone": "red",
+          "id": "content-3"
+        },
+        {
+          "type": "p",
+          "text": "市场行为的参与者=散户",
+          "tone": "red",
+          "id": "content-4"
+        },
+        {
+          "type": "p",
+          "text": "我做短线的策略之一，是做异动拉升，核心逻辑，就是跟随大资金。资金行为往往会引导市场行为，即便大资金停止买入，价格也会持续上涨，因为散户会跟风，继续买买买。",
+          "id": "content-5"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/capital-behavior-6666-404.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 536,
+          "id": "content-6"
+        },
+        {
+          "type": "p",
+          "text": "主动上板，大资金直线拉升封板，态度坚决，不想让散户买进来。这种涨停板，持有的安全性就较高，第二天往往能吃到冲高的溢价。",
+          "id": "content-7"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/capital-behavior-6666-1360.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 508,
+          "id": "content-8"
+        },
+        {
+          "type": "p",
+          "text": "被动上板，散户买买买，给买涨停。会伴随着烂板，持有的安全性较低，第二天往往会有下杀。",
+          "id": "content-9"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/capital-behavior-6667-404.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 405,
+          "id": "content-10"
+        },
+        {
+          "type": "p",
+          "text": "开盘的放量上涨，容易误认是资金行为。因为买的，可能是散户。所以开盘要谨慎，盘中的异动，更具有参考性。",
+          "id": "content-11"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/capital-behavior-6667-1229.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 502,
+          "id": "content-12"
+        },
+        {
+          "type": "p",
+          "text": "这两种行为，不仅限于分时图，日K也同样有。这也是做趋势股的核心，当一只趋势股，长期处于市场行为的上涨时候，就得警惕，之前资金行为进场的大资金，是否已经离场？如果持续不创新高，最好就是离场观望。",
+          "id": "content-13"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/capital-behavior-6668-564.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 500,
+          "id": "content-14"
+        },
+        {
+          "type": "p",
+          "text": "资金行为一定能引导市场吗？不一定。大资金不只一家，而是很多家。可能今天进场的大资金刚拉升，里面其他的大资金反手卖出，股价也会承压回落，这种就是大资金的分歧。而且，即便大资金没有分歧，散户不看好，不愿意跟，也会导致股价的回落。",
+          "id": "content-15"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/capital-behavior-6668-1736.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 507,
+          "id": "content-16"
+        },
+        {
+          "type": "p",
+          "text": "资金行为会影响市场行为，反过来，市场行为，也会影响资金行为。",
+          "tone": "red",
+          "id": "content-17"
+        },
+        {
+          "type": "p",
+          "text": "为什么很多缩量上涨的趋势股，会出现突然的放量涨停？就是大资金，根据市场行为，然后选择目标进场。",
+          "id": "content-18"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/capital-behavior-6669-1151.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 683,
+          "id": "content-19"
+        },
+        {
+          "type": "p",
+          "text": "市场行为的上涨，会伴随分歧。但是人气总龙头，需要分歧，需要市场散户的积极参与，即便是烂板，也不能视为走弱新号，这也就是“烂板出妖股”的由来。",
+          "tone": "red",
+          "id": "content-20"
+        },
+        {
+          "type": "image",
+          "src": "./assets/figures/capital-behavior-6670-568.png",
+          "alt": "原文插图",
+          "width": 1029,
+          "height": 533,
+          "id": "content-21"
+        },
+        {
+          "type": "p",
+          "text": "市场行为与资金行为，只是观察市场的一个角度，还要结合市场环境、事件政策，等等因素，综合分析，才能做出好的决策",
+          "id": "content-22"
+        },
+        {
+          "type": "p",
+          "text": "免责声明：黑龙江省容维证券数据程序化有限公司的周海峡，其证券执业编号为[A0210625070030]。本评论观点仅供参考，文中所提及个股均为点评与描述，不作为推荐，更不构成任何投资决策的直接依据。投资者如依据本评论进行操作，需自行承担由此产生的全部风险和责任。股市有风险，入市需谨慎。本评论已通过审核流程，审核部门为[深圳分公司合规部]",
+          "id": "content-23"
+        }
+      ]
+    }
+  ]
+}

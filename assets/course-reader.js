@@ -57,8 +57,21 @@ const partId = (id, kind, index) => id + ':' + kind + ':' + (index + 1);
 const cellId = (id, row, col) => id + ':cell:' + (row + 1) + ':' + (col + 1);
 const textValue = (value) => typeof value === 'object' && value !== null ? value.text ?? value.label ?? '' : value ?? '';
 
-function getBlockNode(block, id, sectionId, attach) {
+function getBlockNode(block, id, sectionId, attach, headingTag) {
   const unit = (tag, className, anchorId, text) => attach(element(tag, className), anchorId, sectionId, textValue(text));
+  const bodyUnit = (tag, className) => {
+    const node = element(tag, className);
+    const text = textValue(block.text || block.title);
+    if (block.highlight) {
+      node.append(attach(element('span', 'original-highlight'), id, sectionId, text));
+    } else {
+      attach(node, id, sectionId, text);
+    }
+    if (block.tone === 'red') node.classList.add('original-red');
+    if (block.strong) node.classList.add('original-strong');
+    if (block.underline) node.classList.add('original-underline');
+    return node;
+  };
   switch (block.type) {
     case 'ul':
     case 'ol': {
@@ -92,6 +105,24 @@ function getBlockNode(block, id, sectionId, attach) {
       }
       region.append(table);
       return region;
+    }
+    case 'image': {
+      const figure = element('figure', 'body-block source-figure');
+      const button = element('button', 'source-image-button');
+      button.type = 'button';
+      button.dataset.openFigure = '';
+      const image = element('img');
+      image.src = block.src;
+      image.alt = block.alt || '原文插图';
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      if (Number.isInteger(block.width) && block.width > 0) image.width = block.width;
+      if (Number.isInteger(block.height) && block.height > 0) image.height = block.height;
+      button.setAttribute('aria-label', '查看插图：' + image.alt);
+      button.append(image);
+      figure.append(button);
+      if (block.caption) figure.append(unit('figcaption', '', id + ':caption', block.caption));
+      return figure;
     }
     case 'diagram': {
       const figure = element('figure', 'body-block diagram');
@@ -129,31 +160,26 @@ function getBlockNode(block, id, sectionId, attach) {
       return quote;
     }
     case 'heading':
-      return unit('h3', 'block-heading', id, block.text || block.title);
+      return bodyUnit(headingTag, 'block-heading');
     default:
-      return unit('p', 'body-block', id, block.text);
+      return bodyUnit('p', 'body-block');
   }
 }
 
-export function buildChapter(course, chapter, detail, index) {
+export function buildChapter(chapter, detail) {
   const content = document.createDocumentFragment();
   const sections = new Map();
   const { units, attach } = unitsFor();
   const header = element('header', 'chapter-header');
-  const meta = element('div', 'chapter-meta');
-  meta.append(element('span', '', '第 ' + (index + 1) + ' 章 / 共 ' + course.chapters.length + ' 章'));
-  if (chapter.label) meta.append(element('span', '', chapter.label));
-  header.append(meta, attach(element('h1'), '@chapter-title', '', chapter.title));
-  const summary = detail.summary || chapter.summary;
-  if (summary) header.append(attach(element('p', 'chapter-summary'), '@chapter-summary', '', summary));
+  header.append(attach(element('h1'), '@chapter-title', '', chapter.title));
   content.append(header);
 
   const entries = sectionsFor(detail);
-  if (entries.length > 1) {
+  if (entries.filter((section) => section.title && section.title !== chapter.title).length > 1) {
     const jumps = element('nav', 'section-jumps');
-    jumps.setAttribute('aria-label', '本章小节');
+    jumps.setAttribute('aria-label', '文章小节');
     for (const section of entries) {
-      if (!section.title) continue;
+      if (!section.title || section.title === chapter.title) continue;
       const link = element('a', '', section.title);
       link.href = routeLink(chapter.id, section.id);
       jumps.append(link);
@@ -175,23 +201,24 @@ export function buildChapter(course, chapter, detail, index) {
       container = element('div', 'section-details-body');
       details.append(heading, container);
       sectionNode.append(details);
-    } else if (section.title) {
+    } else if (section.title && section.title !== chapter.title) {
       sectionNode.append(attach(element('h2', 'section-title'), headingId, section.id, section.title));
     }
-    if (section.source) {
+    if (entries.length > 1 && section.source) {
       const byNumber = Array.isArray(section.source) && section.source.every(Number.isInteger);
       const images = byNumber ? [...new Set(section.source)].map((number) => 'IMG_' + number) : [];
       const sources = byNumber ? images.join('–')
         : Array.isArray(section.source) ? section.source.join('、') : String(section.source);
       container.append(element('p', 'section-source', /^来源/.test(sources) ? sources : '来源截图 ' + sources));
     }
+    const headingTag = section.title && section.title !== chapter.title ? 'h3' : 'h2';
     for (const [index, block] of (section.blocks || []).entries()) {
-      container.append(getBlockNode(block, blockId(block, section, index), section.id, attach));
+      container.append(getBlockNode(block, blockId(block, section, index), section.id, attach, headingTag));
     }
     content.append(sectionNode);
   }
 
-  if (!entries.length) content.append(element('p', 'body-block', '这章暂无正文。'));
+  if (!entries.length) content.append(element('p', 'body-block', '这篇文章暂无正文。'));
   return { content, units, sections };
 }
 
@@ -202,10 +229,9 @@ export function makeChapterIndex(chapter, detail) {
     if (text.trim()) index.push({ chapter, section, anchorId, text, haystack: text.toLocaleLowerCase('zh-CN') });
   }
   add(chapter.title, null, '@chapter-title');
-  add(detail?.summary || chapter.summary, null, '@chapter-summary');
   if (!detail) return index;
   for (const section of sectionsFor(detail)) {
-    add(section.title, section, section.id + ':heading');
+    if (section.title !== chapter.title) add(section.title, section, section.id + ':heading');
     for (const [position, block] of (section.blocks || []).entries()) {
       const id = blockId(block, section, position);
       const textAnchor = block.type === 'diagram' ? id + ':caption' : block.type === 'table' ? id + ':title' : id;
