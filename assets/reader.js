@@ -2,7 +2,7 @@ import { createNotesStore } from './notes-store.js';
 import { buildChapter, element, makeChapterIndex, routeLink } from './course-reader.js';
 import { noteColor, openContainers, readSelection, resolveNote, updateMarks } from './annotations.js';
 import { createChapterStore } from './chapter-store.js';
-import { createChapterEditor } from './chapter-editor.js';
+import { createChapterEditor } from './chapter-editor.js?v=2';
 
 const select = (id) => document.getElementById(id);
 const article = select('article');

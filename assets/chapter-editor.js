@@ -1,4 +1,5 @@
 import { element } from './course-reader.js';
+import { createChapterDrag } from './chapter-drag.js';
 
 function control(label, action, className = 'secondary-button') {
   const button = element('button', className, label);
@@ -27,6 +28,8 @@ export function createChapterEditor({ dialog, store }) {
   const status = element('p', 'chapter-editor__status');
   const toolbar = element('div', 'chapter-editor__toolbar');
   const addRoot = control('新建一级章', 'add-root');
+  const dragHelp = element('p', 'chapter-editor__drag-help', '拖动手柄排序，拖到章节上可移入。');
+  const rootZone = element('div', 'chapter-editor__root-drop', '拖到这里移回未归类');
   const list = element('ul', 'chapter-editor__list');
   const treePane = element('div', 'chapter-editor__tree-pane');
   const editorPane = element('div', 'chapter-editor__editor-pane');
@@ -41,7 +44,8 @@ export function createChapterEditor({ dialog, store }) {
   dialog.setAttribute('aria-labelledby', title.id);
   status.setAttribute('role', 'status');
   header.append(title, finish);
-  toolbar.append(addRoot);
+  rootZone.setAttribute('aria-hidden', 'true');
+  toolbar.append(addRoot, dragHelp, rootZone);
   treePane.append(list);
   treeRoot.append(toolbar, treePane);
   editorPane.hidden = true;
@@ -63,11 +67,19 @@ export function createChapterEditor({ dialog, store }) {
   function makeItem(node, parentId, level) {
     const item = element('li', 'chapter-editor__item');
     const row = element('div', 'chapter-editor__row');
+    const rowMain = element('div', 'chapter-editor__row-main');
     const name = element('span', 'chapter-editor__name', node.title);
     const actions = element('div', 'chapter-editor__row-actions');
+    const grip = rowControl(node, 'move', '', `移动「${node.title}」`);
+    const info = { node, parentId, level: node.type === 'article' ? 3 : level };
     item.dataset.editorItem = node.id;
     item.dataset.level = node.type === 'group' ? level : 'article';
-    items.set(node.id, { node, parentId, level });
+    row.dataset.dragRow = node.id;
+    grip.classList.add('chapter-editor__drag-handle');
+    grip.dataset.dragHandle = '';
+    grip.title = '拖动排序，点击可选择位置';
+    rowMain.append(grip);
+    items.set(node.id, info);
     if (node.type === 'group') {
       const toggle = element('button', 'chapter-editor__label');
       const branch = element('ul', 'chapter-editor__list chapter-editor__branch');
@@ -79,29 +91,31 @@ export function createChapterEditor({ dialog, store }) {
       toggle.setAttribute('aria-controls', branch.id);
       branch.hidden = collapsed.has(node.id);
       toggle.setAttribute('aria-expanded', String(!branch.hidden));
-      toggle.addEventListener('click', () => {
-        branch.hidden = !branch.hidden;
-        if (branch.hidden) collapsed.add(node.id);
-        else collapsed.delete(node.id);
-        toggle.setAttribute('aria-expanded', String(!branch.hidden));
-      });
+      info.setExpanded = (expanded) => {
+        branch.hidden = !expanded;
+        if (expanded) collapsed.delete(node.id);
+        else collapsed.add(node.id);
+        toggle.setAttribute('aria-expanded', String(expanded));
+      };
+      toggle.addEventListener('click', () => info.setExpanded(branch.hidden));
       for (const child of node.children) branch.append(makeItem(child, node.id, level + 1));
       if (level === 1) {
         actions.append(rowControl(node, 'add-child', '新建二级章', `在「${node.title}」中新建二级章`));
       }
       actions.append(rowControl(node, 'rename', '改名', `修改「${node.title}」的名称`));
-      row.append(toggle);
+      rowMain.append(toggle);
       item.append(row, branch);
     } else {
-      row.append(name);
+      rowMain.append(name);
       item.append(row);
     }
-    actions.append(rowControl(node, 'move', '移动', `移动「${node.title}」`));
-    row.append(actions);
+    row.append(rowMain);
+    if (actions.children.length) row.append(actions);
     return item;
   }
 
   function renderTree() {
+    drag.cancel();
     root = store.getTree();
     items.clear();
     list.replaceChildren(...root.map(node => makeItem(node, null, 1)));
@@ -132,6 +146,7 @@ export function createChapterEditor({ dialog, store }) {
   }
 
   function showForm(trigger, heading, fields, submitText, submit) {
+    drag.cancel();
     editing = true;
     backTo = trigger;
     const form = element('form', 'chapter-editor__form');
@@ -214,13 +229,38 @@ export function createChapterEditor({ dialog, store }) {
     showForm(trigger, `移动「${item.node.title}」`, [field('移到', destination), field('位置', position)], '移动', () => {
       const parentId = destination.value || null;
       const changed = store.move(item.node.id, parentId, Number(position.value));
-      if (parentId) {
-        collapsed.delete(parentId);
-        collapsed.delete(items.get(parentId)?.parentId);
-      }
+      revealDestination(parentId);
       return { message: changed ? '已调整目录顺序' : '' };
     });
   }
+
+  function revealDestination(parentId) {
+    if (!parentId) return;
+    const parent = items.get(parentId);
+    collapsed.delete(parentId);
+    collapsed.delete(parent?.parentId);
+  }
+
+  const drag = createChapterDrag({
+    dialog,
+    pane: treePane,
+    rootZone,
+    getItem: (id) => items.get(id),
+    getSiblings: (parentId) => parentId === null ? root : items.get(parentId)?.node.children || [],
+    expandGroup: (id) => items.get(id)?.setExpanded?.(true),
+    onDrop(id, parentId, position) {
+      try {
+        const wasGrouped = items.get(id)?.parentId != null;
+        revealDestination(parentId);
+        if (!store.move(id, parentId, position)) return;
+        const message = parentId ? '已移动到「' + items.get(parentId).node.title + '」'
+          : wasGrouped ? '已移回未归类' : '已调整目录顺序';
+        setStatus(message);
+      } catch (error) {
+        setStatus(error.message || '移动失败，请重试。');
+      }
+    },
+  });
 
   dialog.addEventListener('click', event => {
     const trigger = event.target.closest('[data-editor-action]');
