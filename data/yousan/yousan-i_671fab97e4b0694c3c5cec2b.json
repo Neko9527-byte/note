@@ -1,0 +1,33 @@
+{
+  "sections": [
+    {
+      "id": "original",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/9k8eohm2t5zt11.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "alt": "image/png",
+          "width": 448,
+          "height": 252,
+          "id": "content-1"
+        },
+        {
+          "type": "p",
+          "text": "\n《股票大作手回忆录》不仅是关于股票市场的书籍，它适用于任何活跃的金融交易市场。它没有提供具体的交易技巧，而是通过利弗莫尔的经历，展示了一个投资者如何走向成熟的过程。书中的理念和经验至今仍对投资者和分析师具有重要的参考价值。",
+          "runs": [
+            {
+              "text": "\n"
+            },
+            {
+              "text": "《股票大作手回忆录》不仅是关于股票市场的书籍，它适用于任何活跃的金融交易市场。它没有提供具体的交易技巧，而是通过利弗莫尔的经历，展示了一个投资者如何走向成熟的过程。书中的理念和经验至今仍对投资者和分析师具有重要的参考价值。",
+              "color": "#060607"
+            }
+          ],
+          "id": "content-2"
+        }
+      ]
+    }
+  ],
+  "sourceUrl": "https://appiyyelntm5315.h5.xiaoeknow.com/p/course/text/i_671fab97e4b0694c3c5cec2b?community_id=c_671f26b07b233_P0ciJkLo1230&product_id=course_2o3TxYfx73ioua9ESafFbkhXx7R",
+  "sourceType": "图文"
+}

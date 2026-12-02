@@ -1,0 +1,211 @@
+{
+  "sections": [
+    {
+      "id": "original",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "煤炭分为不同种类，涉及下游需求种类偏多，包括不同政策周期需求也不一样",
+          "id": "content-1"
+        },
+        {
+          "type": "p",
+          "text": "首先，我国是全世界使用煤炭最多的国家，超过全世界其他国家的总和，而我国煤炭储存是全世界排名第四（约占全世界煤炭的13%左右），第一是美国（不怎么使用煤炭，石油38%和天然气37%是美国的主要能源提供方,煤炭11%），第二是俄罗斯",
+          "id": "content-2"
+        },
+        {
+          "type": "heading",
+          "text": "我国煤炭的地缘分布：西北和华北、产煤主要在西部，用煤主要在东部（西煤东送）",
+          "runs": [
+            {
+              "text": "我国煤炭的地缘分布：西北和华北、产煤主要在西部，用煤主要在东部（西煤东送）",
+              "strong": true,
+              "color": "#e60000"
+            }
+          ],
+          "level": 3,
+          "id": "content-3"
+        },
+        {
+          "type": "image",
+          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/v9wi9zm2uf1ij0.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "alt": "image/png",
+          "width": 448,
+          "height": 252,
+          "id": "content-4"
+        },
+        {
+          "type": "image",
+          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/n528jkm2uf1rwk.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "alt": "image/png",
+          "width": 448,
+          "height": 252,
+          "id": "content-5"
+        },
+        {
+          "type": "heading",
+          "text": "为什么我国偏爱用煤炭？答案是因为资源禀赋（资源禀赋又称为要素禀赋，指一国拥有各种生产要素，包括劳动力 、资本、土地、技术、管理等的丰歉。一国要素禀赋中，某种要素供给所占比例大于别国同种要素的供给比例，而价格相对低于别国同种要素的价格，则该国的这种要素相对丰裕）。",
+          "runs": [
+            {
+              "text": "为什么我国偏爱用煤炭？答案是因为资源禀赋（",
+              "underline": true
+            },
+            {
+              "text": "资源禀赋",
+              "href": "https://zhidao.baidu.com/search?word=%E8%B5%84%E6%BA%90%E7%A6%80%E8%B5%8B&fr=iknow_pc_qb_highlight",
+              "color": "#4aca6d",
+              "underline": true
+            },
+            {
+              "text": "又称为要素禀赋，指一国拥有各种",
+              "underline": true
+            },
+            {
+              "text": "生产要素",
+              "href": "https://zhidao.baidu.com/search?word=%E7%94%9F%E4%BA%A7%E8%A6%81%E7%B4%A0&fr=iknow_pc_qb_highlight",
+              "color": "#4aca6d",
+              "underline": true
+            },
+            {
+              "text": "，包括劳动力 、资本、土地、技术、管理等的丰歉。一国要素禀赋中，某种要素供给所占比例大于别国同种要素的供给比例，而价格相对低于别国同种要素的价格，则该国的这种要素相对丰裕）。",
+              "underline": true
+            }
+          ],
+          "level": 4,
+          "id": "content-6"
+        },
+        {
+          "type": "heading",
+          "text": "煤炭是如何形成的？",
+          "runs": [
+            {
+              "text": "煤炭是如何形成的？",
+              "strong": true
+            }
+          ],
+          "level": 3,
+          "id": "content-7"
+        },
+        {
+          "type": "p",
+          "text": "答：首先高大的树木倒下以后，被水淹没，形成倒木和氧气的隔绝，在缺氧的环境里不会很快腐烂和分解，随着大量的倒木就形成了植物遗体的堆积层，这些堆积层就在微生物的作用下，不断地被分解，又不断地化合，渐渐形成了泥炭层，这就是煤形成的第一步，随后伴随着挤压和地热的作用先脱水，被挤压，石炭含量逐渐增加，氧含量越来越少，腐殖酸的含量逐渐减少，完成这个过程就形成了褐煤。褐煤继续在温度和压力作用下，会引起内部分子结构、物理性质和化学性质的变化最终形成烟煤（碳含量70-90%）和无烟煤（碳含量90%以上），也就是从用途上可以叫做焦煤、动力煤和化工煤（沉积的年份不一样叫法不一样，用途不一样）。",
+          "id": "content-8"
+        },
+        {
+          "type": "heading",
+          "text": "分类下游用途：不同的用途对应不同的下游行业需求，所以不同种类的煤炭基本面有所不同。",
+          "runs": [
+            {
+              "text": "分类下游用途：不同的用途对应不同的下游行业需求，所以不同种类的煤炭基本面有所不同。",
+              "color": "#e60000"
+            }
+          ],
+          "level": 4,
+          "id": "content-9"
+        },
+        {
+          "type": "heading",
+          "text": "焦煤：原材料用途：炼钢",
+          "runs": [
+            {
+              "text": "焦煤：原材料用途：炼钢",
+              "color": "#e60000"
+            }
+          ],
+          "level": 4,
+          "id": "content-10"
+        },
+        {
+          "type": "heading",
+          "text": "动力煤：热值高、用途发电、水泥建材、",
+          "runs": [
+            {
+              "text": "动力煤：热值高、用途发电、水泥建材、",
+              "color": "#e60000"
+            }
+          ],
+          "level": 4,
+          "id": "content-11"
+        },
+        {
+          "type": "heading",
+          "text": "化工煤：表面光滑、质地坚硬、发热量最高，稀少开采难度大。通常用在化工领域，合成氨和甲醇",
+          "runs": [
+            {
+              "text": "化工煤：表面光滑、质地坚硬、发热量最高，稀少开采难度大。通常用在化工领域，合成氨和甲醇",
+              "color": "#e60000"
+            }
+          ],
+          "level": 4,
+          "id": "content-12"
+        },
+        {
+          "type": "image",
+          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/izo5dwm2uf28kx.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "alt": "image/png",
+          "id": "content-13"
+        },
+        {
+          "type": "heading",
+          "text": "煤炭行业的核心逻辑：长期看时代背景（长期逻辑）、中期看供需关系（中期价格中枢）、短期看突发事件（短期的景气度）",
+          "runs": [
+            {
+              "text": "煤炭行业的核心逻辑：长期看时代背景（长期逻辑）、中期看供需关系（中期价格中枢）、短期看突发事件（短期的景气度）",
+              "strong": true,
+              "color": "#e60000"
+            }
+          ],
+          "level": 3,
+          "id": "content-14"
+        },
+        {
+          "type": "p",
+          "text": "煤炭行业的景气与否一般表现为供不应求、煤价上涨、企业利润大增",
+          "id": "content-15"
+        },
+        {
+          "type": "p",
+          "text": "长期的发展逻辑：每一次大周期由于时代背景改变，对于能源需求大增，同时短期内供给有限导致持续公布硬气，才会造成持续数年的周期变化。例如：A计算力爆发、机器人量产、新能源猛增等对于电力需求增加，短期电力需求和能源共计之间的矛盾。",
+          "id": "content-16"
+        },
+        {
+          "type": "p",
+          "text": "中期库存周期：供给和价格受到政策影响，自2021年后动力煤商品煤价格维持在700-900元/吨、当下供求关系平稳。但未来几年煤炭扩产难度增加，新煤矿建设周期通常在5年，从下图可以看出来基本上到2025年产能达到顶峰，供需端，近几年市场对于电力需求越来越多，所以中期看近两年供需宽松，从2025年会逐渐减少。伴随着开采成本逐步的上升，供给的减少，未来会对煤炭的价格做到支撑。未来的预期就是需求端稳定增长，供给端增量有限，煤炭价格中枢大概率上行。",
+          "id": "content-17"
+        },
+        {
+          "type": "p",
+          "text": "短期突发事件：冬夏两季极端天气、地缘冲突、政策限制环保检查、等会不会导致阶段性的供不应求。动力煤：今年水电发电增长较多替代火电，需求不高。进口煤在增加，压制价格，库存也在库存历史高位。需求不足，供给充足， 库存高位，价格表现疲软。焦煤：需求疲软（钢铁和水泥、地产拖累），政策严控供给端。总结：供需两弱，库存低位（进口增加）。化工煤：需求处于历史高位，库存较低，供给较少，处于供不应求的局面。总的来说煤炭行业当下：",
+          "id": "content-18"
+        },
+        {
+          "type": "image",
+          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/2k5xnpm2uf2mdy.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "alt": "image/png",
+          "id": "content-19"
+        },
+        {
+          "type": "heading",
+          "text": "以上得出结论，煤炭企业具有现金流稳定和高股息的红利资产属性，具有逆周期优质资产的特性，和十年期国债走势相同。所以煤企的股价和宏观经济面市挂钩，和煤炭商品属性逐渐脱离，和资产属性越来越共振。",
+          "runs": [
+            {
+              "text": "以上得出结论，煤炭企业具有现金流稳定和高股息的红利资产属性，具有逆周期优质资产的特性，和十年期国债走势相同。所以煤企的股价和宏观经济面市挂钩，和煤炭商品属性逐渐脱离，和资产属性越来越共振。",
+              "strong": true,
+              "color": "#e60000"
+            }
+          ],
+          "level": 2,
+          "id": "content-20"
+        },
+        {
+          "type": "image",
+          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/oti5kim2uf2vqn.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "alt": "image/png",
+          "id": "content-21"
+        }
+      ]
+    }
+  ],
+  "sourceUrl": "https://appiyyelntm5315.h5.xiaoeknow.com/p/course/text/i_6720d354e4b0694c94f4b54c?community_id=c_671f26b07b233_P0ciJkLo1230&product_id=course_2o3TxYfx73ioua9ESafFbkhXx7R",
+  "sourceType": "图文"
+}

@@ -1,0 +1,88 @@
+{
+  "sections": [
+    {
+      "id": "original",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "首先要知道“弱转强”的本质是什么？",
+          "runs": [
+            {
+              "text": "首先要知道“弱转强”的本质是什么？",
+              "color": "#e60000"
+            }
+          ],
+          "level": 3,
+          "id": "content-1"
+        },
+        {
+          "type": "heading",
+          "text": "弱转强指的是“分歧转一致的过程，是一种资金接力换手的过程，也就是超预期”，预期就是选手对于今天打的板后续的看法。",
+          "level": 3,
+          "id": "content-2"
+        },
+        {
+          "type": "heading",
+          "text": "什么样的板算作“弱转强”？弱转强的判断标准是什么呢？",
+          "runs": [
+            {
+              "text": "什么样的板算作“弱转强”？弱转强的判断标准是什么呢？",
+              "color": "#e60000"
+            }
+          ],
+          "level": 3,
+          "id": "content-3"
+        },
+        {
+          "type": "heading",
+          "text": "比如前一天大烂板（下图）、尾盘封板、尾盘炸板、大幅冲高回落等等情况，这种都是弱到家了。那么我们对于明天的预期就是继续走弱，甚至是被直接核按钮的预期，但次日如果没有核按钮或者没有大幅低开，反而是迅速上板走加速的拉升或者爆量换手拉升，表现超出预期，分时表现优异，这种就是所谓的弱转强。",
+          "runs": [
+            {
+              "text": "比如前一天"
+            },
+            {
+              "text": "大烂板（下图）、尾盘封板、尾盘炸板、大幅冲高回落",
+              "color": "#e60000"
+            },
+            {
+              "text": "等等情况，这种都是弱到家了。那么我们对于明天的预期就是继续走弱，甚至是被直接核按钮的预期，但次日如果没有核按钮或者没有大幅低开，反而是迅速上板走加速的拉升或者爆量换手拉升，表现超出预期，分时表现优异，这种就是所谓的弱转强。"
+            }
+          ],
+          "level": 3,
+          "id": "content-4"
+        },
+        {
+          "type": "image",
+          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/bzdxram4bee4q6.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "alt": "image/png",
+          "width": 448,
+          "height": 252,
+          "id": "content-5"
+        },
+        {
+          "type": "image",
+          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/wpwx1um4beegxm.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "alt": "image/png",
+          "width": 448,
+          "height": 252,
+          "id": "content-6"
+        },
+        {
+          "type": "heading",
+          "text": "最后，单靠一个“弱转强”还不足以判断一只个股能否持续走强，还要结合短线情绪以及题材的持续性来看，以及题材梯队来看，任何打板要点都不是100%胜率的，只是具备某些特征走强的概率相对高一些而已。",
+          "runs": [
+            {
+              "text": "最后，单靠一个“弱转强”还不足以判断一只个股能否持续走强，还要结合短线情绪以及题材的持续性来看，以及题材梯队来看，任何打板要点都不是100%胜率的，只是具备某些特征走强的概率相对高一些而已。",
+              "strong": true,
+              "color": "#e60000"
+            }
+          ],
+          "level": 3,
+          "id": "content-7"
+        }
+      ]
+    }
+  ],
+  "sourceUrl": "https://appiyyelntm5315.h5.xiaoeknow.com/p/course/text/i_6751b55ce4b0694c950ddd74?community_id=c_671f26b07b233_P0ciJkLo1230&product_id=course_2o3TxYfx73ioua9ESafFbkhXx7R",
+  "sourceType": "图文"
+}

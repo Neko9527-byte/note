@@ -1,0 +1,220 @@
+{
+  "sections": [
+    {
+      "id": "original",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "1、什么时候去试错",
+          "runs": [
+            {
+              "text": "1、"
+            },
+            {
+              "text": "什么时候去试错",
+              "strong": true,
+              "color": "#e74f4c"
+            }
+          ],
+          "level": 2,
+          "id": "content-1"
+        },
+        {
+          "type": "heading",
+          "text": "试错期开仓打板要考虑的是时间节点的问题。",
+          "level": 4,
+          "id": "content-2"
+        },
+        {
+          "type": "heading",
+          "text": "一、龙头断板之后一到两天",
+          "level": 4,
+          "id": "content-3"
+        },
+        {
+          "type": "heading",
+          "text": "二、市场情绪冰点期过后、亏钱效应减弱、跌停家数减少、个股表现和指数共振，",
+          "level": 4,
+          "id": "content-4"
+        },
+        {
+          "type": "heading",
+          "text": "开仓：一进二、二进三的成功率会较高，当然这个不是绝对，要根据自己的模式喜好来。",
+          "level": 4,
+          "id": "content-5"
+        },
+        {
+          "type": "heading",
+          "text": "2、仓位配置的问题",
+          "runs": [
+            {
+              "text": "2、仓位配置的问题",
+              "strong": true,
+              "color": "#e74f4c"
+            }
+          ],
+          "level": 2,
+          "id": "content-6"
+        },
+        {
+          "type": "heading",
+          "text": "两成仓试错，等待打板的梯队明显再上大仓位，首要目标不是追求暴利，而是追求活下来，追求胜率或者盈亏比。",
+          "runs": [
+            {
+              "text": "两成仓试错，等待打板的梯队明显再上大仓位，首要目标不是追求暴利，而是追求活下来，追求胜率或者盈亏比。",
+              "strong": true,
+              "color": "#444444"
+            }
+          ],
+          "level": 4,
+          "id": "content-7"
+        },
+        {
+          "type": "heading",
+          "text": "3、注意事项",
+          "runs": [
+            {
+              "text": "3、注意事项",
+              "strong": true,
+              "color": "#e74f4c"
+            }
+          ],
+          "level": 2,
+          "id": "content-8"
+        },
+        {
+          "type": "heading",
+          "text": "1、试错连扳的风格，",
+          "runs": [
+            {
+              "text": "1、试错连扳的风格，",
+              "strong": true,
+              "color": "#444444"
+            }
+          ],
+          "level": 4,
+          "id": "content-9"
+        },
+        {
+          "type": "heading",
+          "text": "2、注意个股的地位（涨停时间、有没有炸板、篮烂板时间、前排还是后排）",
+          "runs": [
+            {
+              "text": "2、注意个股的地位（涨停时间、有没有炸板、篮烂板时间、前排还是后排）",
+              "strong": true,
+              "color": "#444444"
+            }
+          ],
+          "level": 4,
+          "id": "content-10"
+        },
+        {
+          "type": "heading",
+          "text": "3、个股的股价不能太高、市值大小",
+          "runs": [
+            {
+              "text": "3、个股的股价不能太高、市值大小",
+              "strong": true,
+              "color": "#444444"
+            }
+          ],
+          "level": 4,
+          "id": "content-11"
+        },
+        {
+          "type": "heading",
+          "text": "4、是否会有融资客或者转融通业务",
+          "runs": [
+            {
+              "text": "4、是否会有融资客或者转融通业务",
+              "strong": true,
+              "color": "#444444"
+            }
+          ],
+          "level": 4,
+          "id": "content-12"
+        },
+        {
+          "type": "heading",
+          "text": "5、历史走势，是否是庄股",
+          "runs": [
+            {
+              "text": "5、历史走势，是否是庄股",
+              "strong": true,
+              "color": "#444444"
+            }
+          ],
+          "level": 4,
+          "id": "content-13"
+        },
+        {
+          "type": "heading",
+          "text": "6、近期是否有炒作痕迹，套牢盘",
+          "runs": [
+            {
+              "text": "6、近期是否有炒作痕迹，套牢盘",
+              "strong": true,
+              "color": "#444444"
+            }
+          ],
+          "level": 4,
+          "id": "content-14"
+        },
+        {
+          "type": "heading",
+          "text": "7、次日的盘口表现，逐笔成交是否有主动性的大单",
+          "runs": [
+            {
+              "text": "7、次日的盘口表现，逐笔成交是否有主动性的大单",
+              "strong": true,
+              "color": "#444444"
+            }
+          ],
+          "level": 4,
+          "id": "content-15"
+        },
+        {
+          "type": "heading",
+          "text": "8、做好后续的打算：溢价率、一进二、二进三的进阶率、高标的亏钱效应如何",
+          "runs": [
+            {
+              "text": "8、做好后续的打算：溢价率、一进二、二进三的进阶率、高标的亏钱效应如何",
+              "strong": true,
+              "color": "#444444"
+            }
+          ],
+          "level": 4,
+          "id": "content-16"
+        },
+        {
+          "type": "heading",
+          "text": "9、市场的成交量",
+          "runs": [
+            {
+              "text": "9、市场的成交量",
+              "strong": true,
+              "color": "#444444"
+            }
+          ],
+          "level": 4,
+          "id": "content-17"
+        },
+        {
+          "type": "heading",
+          "text": "10、做好最坏的打算",
+          "runs": [
+            {
+              "text": "10、做好最坏的打算",
+              "strong": true,
+              "color": "#444444"
+            }
+          ],
+          "level": 4,
+          "id": "content-18"
+        }
+      ]
+    }
+  ],
+  "sourceUrl": "https://appiyyelntm5315.h5.xiaoeknow.com/p/course/text/i_67445de8e4b0694c3c6e46c9?community_id=c_671f26b07b233_P0ciJkLo1230&product_id=course_2o3TxYfx73ioua9ESafFbkhXx7R",
+  "sourceType": "图文"
+}

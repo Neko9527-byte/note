@@ -1,0 +1,101 @@
+{
+  "sections": [
+    {
+      "id": "original",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "混沌期是市场情绪从退潮期到新一轮情绪周期之间的空窗期",
+          "level": 2,
+          "id": "content-1"
+        },
+        {
+          "type": "heading",
+          "text": "混沌期资金没有共识，没有形成新的题材方向，那么就会出现方向不清晰，资金乱拉的表现。",
+          "level": 2,
+          "id": "content-2"
+        },
+        {
+          "type": "heading",
+          "text": "游资喜欢拉的方向有哪些？",
+          "level": 2,
+          "id": "content-3"
+        },
+        {
+          "type": "heading",
+          "text": "消费、零售、服装纺织、旅游、猪肉、家具、生物制品、基建、电力、氢能源、医药、汽车拆解、核污染",
+          "runs": [
+            {
+              "text": "消费、零售、服装纺织、旅游、猪肉、家具、生物制品、基建、电力、氢能源、医药、汽车拆解、核污染",
+              "color": "#e74f4c"
+            }
+          ],
+          "level": 2,
+          "id": "content-4"
+        },
+        {
+          "type": "heading",
+          "text": "注意事项",
+          "runs": [
+            {
+              "text": "注意事项",
+              "strong": true
+            }
+          ],
+          "level": 2,
+          "id": "content-5"
+        },
+        {
+          "type": "heading",
+          "text": "1、方向不是绝对的，一旦市场有什么新的政策预期或消息刺激，市场处于冰点阶段，会诞生新的周期龙头：",
+          "runs": [
+            {
+              "text": "1、方向不是绝对的，一旦市场有什么新的政策预期或消息刺激，市场处于冰点阶段，会诞生新的周期龙头：",
+              "color": "#e74f4c"
+            }
+          ],
+          "level": 2,
+          "id": "content-6"
+        },
+        {
+          "type": "heading",
+          "text": " 2、当市场情绪差的时候只能用技术面判断，政策、消息都没有刺激的前提下 ",
+          "runs": [
+            {
+              "text": " 2、当市场情绪差的时候只能用技术面判断，政策、消息都没有刺激的前提下 ",
+              "color": "#e74f4c"
+            }
+          ],
+          "level": 2,
+          "id": "content-7"
+        },
+        {
+          "type": "heading",
+          "text": "3、黑天鹅事件刺激的风险，整个市场受影响 ",
+          "runs": [
+            {
+              "text": "3、黑天鹅事件刺激的风险，整个市场受影响 ",
+              "color": "#e74f4c"
+            }
+          ],
+          "level": 2,
+          "id": "content-8"
+        },
+        {
+          "type": "heading",
+          "text": "4、盘面本身运行结构出问题了；比如没有新的题材、事件或预期未定、外围斗嘴、也会造成盘面的混沌、部分资金还会去试错。",
+          "runs": [
+            {
+              "text": "4、盘面本身运行结构出问题了；比如没有新的题材、事件或预期未定、外围斗嘴、也会造成盘面的混沌、部分资金还会去试错。",
+              "color": "#e74f4c"
+            }
+          ],
+          "level": 2,
+          "id": "content-9"
+        }
+      ]
+    }
+  ],
+  "sourceUrl": "https://appiyyelntm5315.h5.xiaoeknow.com/p/course/text/i_6728b3fbe4b0694c94f8a7af?community_id=c_671f26b07b233_P0ciJkLo1230&product_id=course_2o3TxYfx73ioua9ESafFbkhXx7R",
+  "sourceType": "图文"
+}

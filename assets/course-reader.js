@@ -38,15 +38,100 @@ function sectionsFor(detail) {
   }));
 }
 
+const textValue = (value) => typeof value === 'object' && value !== null ? value.text ?? value.label ?? '' : value ?? '';
+
+function externalUrl(value) {
+  if (typeof value !== 'string') return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+function externalLink(text, url, className) {
+  const link = element('a', className, text);
+  link.href = url.href;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+
+function imageUrl(value) {
+  if (typeof value !== 'string') return null;
+  if (value.startsWith('./assets/figures/')) {
+    const root = new URL('./assets/figures/', document.baseURI);
+    const url = new URL(value, document.baseURI);
+    return url.origin === root.origin && url.pathname.startsWith(root.pathname) ? url : null;
+  }
+  return externalUrl(value);
+}
+
+function originalColor(value) {
+  if (typeof value !== 'string') return '';
+  const hex = /^#(?:[a-f\d]{3}|[a-f\d]{4}|[a-f\d]{6}|[a-f\d]{8})$/i;
+  const rgb = /^rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}(?:\s*,\s*(?:0|1|0?\.\d+))?\s*\)$/i;
+  return hex.test(value) || rgb.test(value) ? value : '';
+}
+
+function formatRange(value, text) {
+  if (!Array.isArray(value?.runs) || !value.runs.length) return null;
+  if (value.runs.some((run) => typeof run?.text !== 'string')) return null;
+  if (value.runs.map((run) => run.text).join('') !== text) return null;
+
+  let offset = 0;
+  const runs = value.runs.map((run) => {
+    const start = offset;
+    offset += run.text.length;
+    const classes = [];
+    if (run.strong) classes.push('original-strong');
+    if (run.italic) classes.push('original-italic');
+    if (run.underline) classes.push('original-underline');
+    if (run.tone === 'red') classes.push('original-red');
+    if (run.highlight) classes.push('original-highlight');
+    return {
+      start, end: offset, className: classes.join(' '), url: externalUrl(run.href),
+      color: originalColor(run.color), background: originalColor(run.background),
+    };
+  });
+
+  return (start, end, links = true) => {
+    const result = document.createDocumentFragment();
+    for (const run of runs) {
+      if (run.start >= end) break;
+      if (run.end <= start || run.end === run.start) continue;
+      const piece = text.slice(Math.max(start, run.start), Math.min(end, run.end));
+      const href = links ? run.url : null;
+      const background = links ? run.background : '';
+      if (!href && !run.className && !run.color && !background) {
+        result.append(piece);
+        continue;
+      }
+      const inline = href ? externalLink(piece, href, run.className) : element('span', run.className, piece);
+      if (run.color) inline.style.color = run.color;
+      if (background) inline.style.backgroundColor = background;
+      result.append(inline);
+    }
+    return result;
+  };
+}
+
 function unitsFor() {
   const units = new Map();
   const attach = (node, id, sectionId, value) => {
     // Keep text and stored offsets in JavaScript's native UTF-16 code units.
-    const text = String(value ?? '');
-    node.textContent = text;
+    const text = String(textValue(value));
+    const renderRange = formatRange(value, text);
+    if (renderRange) {
+      node.classList.add('rich-text');
+      node.append(renderRange(0, text.length));
+    } else {
+      node.textContent = text;
+    }
     if (!text) return node;
     node.dataset.anchor = id;
-    units.set(id, { node, id, text, sectionId, index: units.size });
+    units.set(id, { node, id, text, sectionId, index: units.size, renderRange });
     return node;
   };
   return { units, attach };
@@ -55,17 +140,16 @@ function unitsFor() {
 const blockId = (block, section, index) => block.id || section.id + '-block-' + (index + 1);
 const partId = (id, kind, index) => id + ':' + kind + ':' + (index + 1);
 const cellId = (id, row, col) => id + ':cell:' + (row + 1) + ':' + (col + 1);
-const textValue = (value) => typeof value === 'object' && value !== null ? value.text ?? value.label ?? '' : value ?? '';
 
 function getBlockNode(block, id, sectionId, attach, headingTag) {
-  const unit = (tag, className, anchorId, text) => attach(element(tag, className), anchorId, sectionId, textValue(text));
+  const unit = (tag, className, anchorId, value) => attach(element(tag, className), anchorId, sectionId, value);
+  const bodyValue = block.runs ? { text: textValue(block.text || block.title), runs: block.runs } : block.text || block.title;
   const bodyUnit = (tag, className) => {
     const node = element(tag, className);
-    const text = textValue(block.text || block.title);
     if (block.highlight) {
-      node.append(attach(element('span', 'original-highlight'), id, sectionId, text));
+      node.append(attach(element('span', 'original-highlight'), id, sectionId, bodyValue));
     } else {
-      attach(node, id, sectionId, text);
+      attach(node, id, sectionId, bodyValue);
     }
     if (block.tone === 'red') node.classList.add('original-red');
     if (block.strong) node.classList.add('original-strong');
@@ -108,12 +192,19 @@ function getBlockNode(block, id, sectionId, attach, headingTag) {
     }
     case 'image': {
       const figure = element('figure', 'body-block source-figure');
+      if (block.unavailable === true) {
+        figure.append(element('figcaption', '', '原图在来源页面不可用'));
+        return figure;
+      }
       const button = element('button', 'source-image-button');
       button.type = 'button';
       button.dataset.openFigure = '';
       const image = element('img');
-      image.src = block.src;
-      image.alt = block.alt || '原文插图';
+      const src = imageUrl(block.src);
+      if (!src) return element('p', 'body-block', block.alt || '\u539f\u56fe\u6682\u4e0d\u53ef\u7528');
+      image.referrerPolicy = 'no-referrer';
+      image.src = src.href;
+      image.alt = block.alt || '\u539f\u6587\u63d2\u56fe';
       image.loading = 'lazy';
       image.decoding = 'async';
       if (Number.isInteger(block.width) && block.width > 0) image.width = block.width;
@@ -156,11 +247,14 @@ function getBlockNode(block, id, sectionId, attach, headingTag) {
     }
     case 'quote': {
       const quote = element('blockquote', 'body-block');
-      quote.append(unit('p', '', id, block.text));
+      quote.append(unit('p', '', id, bodyValue));
       return quote;
     }
-    case 'heading':
-      return bodyUnit(headingTag, 'block-heading');
+    case 'heading': {
+      const { level } = block;
+      const tag = Number.isInteger(level) && level >= 1 && level <= 6 ? 'h' + Math.max(2, level) : headingTag;
+      return bodyUnit(tag, 'block-heading');
+    }
     default:
       return bodyUnit('p', 'body-block');
   }
@@ -172,6 +266,13 @@ export function buildChapter(chapter, detail) {
   const { units, attach } = unitsFor();
   const header = element('header', 'chapter-header');
   header.append(attach(element('h1'), '@chapter-title', '', chapter.title));
+  const source = externalUrl(detail.sourceUrl || chapter.sourceUrl);
+  const hasSource = source && (source.hostname === 'h5.xiaoeknow.com' || source.hostname.endsWith('.h5.xiaoeknow.com'));
+  const sourceType = detail.sourceType || chapter.sourceType;
+  if (hasSource) {
+    const label = sourceType === '\u6587\u6863' ? '\u5728\u5c0f\u9e45\u901a\u6253\u5f00\u539f\u6587\u6863' : '\u67e5\u770b\u5c0f\u9e45\u901a\u539f\u6587';
+    header.append(externalLink(label, source, 'chapter-source-link'));
+  }
   content.append(header);
 
   const entries = sectionsFor(detail);
@@ -218,7 +319,9 @@ export function buildChapter(chapter, detail) {
     content.append(sectionNode);
   }
 
-  if (!entries.length) content.append(element('p', 'body-block', '这篇文章暂无正文。'));
+  if (!entries.length && !(hasSource && sourceType === '\u6587\u6863')) {
+    content.append(element('p', 'body-block', '\u8fd9\u7bc7\u6587\u7ae0\u6682\u65e0\u6b63\u6587\u3002'));
+  }
   return { content, units, sections };
 }
 

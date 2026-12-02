@@ -9,7 +9,7 @@ function cleanTitle(value) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-function readLayout(serialized, articles) {
+function readLayout(serialized, articles, defaultGroup) {
   let saved;
   try { saved = JSON.parse(serialized); } catch { /* Start with the manifest order. */ }
   const seen = new Set();
@@ -33,10 +33,54 @@ function readLayout(serialized, articles) {
   }
 
   const layout = restore(saved?.items, 0);
+  placeImportedArticles(layout, articles, seen, defaultGroup);
   for (const id of articles.keys()) {
     if (!seen.has(id)) layout.push({ type: 'article', id });
   }
   return layout;
+}
+
+function placeImportedArticles(layout, articles, seen, group) {
+  if (!Array.isArray(group?.children)) return;
+  const id = cleanTitle(group.id);
+  const title = cleanTitle(group.title).slice(0, maxTitleLength);
+  if (!id || !title) return;
+
+  function insertGroup(siblings, preferredId, name, index = siblings.length) {
+    let id = preferredId;
+    for (let suffix = 2; seen.has(id) || articles.has(id); suffix++) id = preferredId + '-' + suffix;
+    const node = { type: 'group', id, title: name, children: [] };
+    siblings.splice(index, 0, node);
+    seen.add(id);
+    return node;
+  }
+
+  const folders = layout.filter((node) => node.type === 'group');
+  let folder = folders.find((node) => node.id === id) || folders.find((node) => node.title === title);
+  const nested = !folder && folders.flatMap((node) => node.children).find((node) => node.title === title);
+  for (const section of group.children) {
+    const childId = cleanTitle(section?.id);
+    const childTitle = cleanTitle(section?.title).slice(0, maxTitleLength);
+    if (!childId || !childTitle || !Array.isArray(section.articleIds)) continue;
+
+    const missing = [...new Set(section.articleIds)].filter((id) => articles.has(id) && !seen.has(id));
+    if (!missing.length) continue;
+
+    const savedDestination = find(layout, childId);
+    let destination = nested || (savedDestination?.depth === 1 && savedDestination.node.type === 'group'
+      ? savedDestination.node
+      : null);
+    if (!destination) {
+      const firstArticle = layout.findIndex((node) => node.type === 'article');
+      folder ||= insertGroup(layout, id, title, firstArticle < 0 ? layout.length : firstArticle);
+      destination = folder.children.find((node) => node.title === childTitle)
+        || insertGroup(folder.children, childId, childTitle);
+    }
+    for (const articleId of missing) {
+      destination.children.push({ type: 'article', id: articleId });
+      seen.add(articleId);
+    }
+  }
 }
 
 function find(nodes, id, depth = 0) {
@@ -57,13 +101,13 @@ function requireTitle(value) {
   return title;
 }
 
-export function createChapterStore(chapters, { storage = browserStorage() } = {}) {
+export function createChapterStore(chapters, { storage = browserStorage(), defaultGroup } = {}) {
   const articles = new Map(chapters.map((chapter) => [chapter.id, chapter]));
   const listeners = new Set();
   let persisted = !!storage;
   let saved;
   try { saved = storage?.getItem(storageKey); } catch { persisted = false; }
-  let layout = readLayout(saved, articles);
+  let layout = readLayout(saved, articles, defaultGroup);
 
   function notify() {
     for (const listener of listeners) listener();
@@ -149,7 +193,7 @@ export function createChapterStore(chapters, { storage = browserStorage() } = {}
   if (storage) {
     globalThis.window?.addEventListener('storage', (event) => {
       if (event.storageArea !== storage || (event.key !== storageKey && event.key !== null)) return;
-      layout = readLayout(event.newValue, articles);
+      layout = readLayout(event.newValue, articles, defaultGroup);
       persisted = true;
       notify();
     });

@@ -1,0 +1,76 @@
+{
+  "sections": [
+    {
+      "id": "original",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "我们一直讲看信号做决策，到底看哪些信号?我把之前讲的内容写了一篇文章发圈子里。",
+          "runs": [
+            {
+              "text": "我们一直讲看信号做决策，到底看哪些信号?我把之前讲的内容写了一篇文章发圈子里。",
+              "color": "#e60000"
+            }
+          ],
+          "level": 2,
+          "id": "content-1"
+        },
+        {
+          "type": "heading",
+          "text": "盘中看信号看的是：市场结构、资金的五个维度、股指基差",
+          "runs": [
+            {
+              "text": "盘中看信号看的是：",
+              "strong": true
+            },
+            {
+              "text": "市场结构、资金的五个维度、股指基差",
+              "strong": true,
+              "color": "#e60000"
+            }
+          ],
+          "level": 2,
+          "id": "content-2"
+        },
+        {
+          "type": "heading",
+          "text": "这些信号，看的是盘中能否持续改善，满足的越多越好，另外不要刻舟求剑，还要结合一些其他维度来相互验证，往往准确率会更高。比如不同的市场看的不一样，汇率、国债、政策结果等等",
+          "runs": [
+            {
+              "text": "这些信号，看的是盘中能否持续改善，满足的越多越好，另外不要刻舟求剑，还要结合一些其他维度来相互验证，往往准确率会更高。比如不同的市场看的不一样，汇率、国债、政策结果等等",
+              "strong": true
+            }
+          ],
+          "level": 2,
+          "id": "content-3"
+        },
+        {
+          "type": "image",
+          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/acmfrum555a91f.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "alt": "image/png",
+          "width": 1127,
+          "height": 510,
+          "id": "content-4"
+        },
+        {
+          "type": "image",
+          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/5grx3fm555abkw.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "alt": "image/png",
+          "width": 448,
+          "height": 252,
+          "id": "content-5"
+        },
+        {
+          "type": "image",
+          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/98nqjcm555alqd.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "alt": "image/png",
+          "width": 448,
+          "height": 252,
+          "id": "content-6"
+        }
+      ]
+    }
+  ],
+  "sourceUrl": "https://appiyyelntm5315.h5.xiaoeknow.com/p/course/text/i_676d276ae4b0694c951bf162?community_id=c_671f26b07b233_P0ciJkLo1230&product_id=course_2o3TxYfx73ioua9ESafFbkhXx7R",
+  "sourceType": "图文"
+}

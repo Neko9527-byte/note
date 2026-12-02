@@ -1,0 +1,48 @@
+{
+  "sections": [
+    {
+      "id": "original",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "答：不能！外资是否流入股市不取决于汇率的升值或者贬值。外资流入的主要驱动因素在于：经济基本面，政策预期，全球市场环境等等。",
+          "runs": [
+            {
+              "text": "答：不能！外资是否流入股市不取决于汇率的升值或者贬值。外资流入的主要驱动因素在于：经济基本面，政策预期，全球市场环境等等。",
+              "color": "#e60000"
+            }
+          ],
+          "level": 3,
+          "id": "content-1"
+        },
+        {
+          "type": "heading",
+          "text": "人民币贬值对外资流入的影响并不是单一的，需要综合考虑多种因素。在某些情况下，贬值可能有利于吸引外资，特别是在出口导向型行业。但在其他情况下，贬值可能导致资本外流，对市场造成压力。因此，对于人民币贬值或者升值是否利好外资流入，需要根据具体情况进行分析。",
+          "level": 4,
+          "id": "content-2"
+        },
+        {
+          "type": "heading",
+          "text": "汇率波动只能说明货币的供需可能发生变化，比如外资大幅流出导致人民币贬值，或者政策不及预期导致外资大幅流出，或者其他事件因素影响导致外资大幅流出。所以看汇率做操作本质上是比较片面的。\n\n\n汇率要看的是异常波动而不是升值或者贬值本身",
+          "runs": [
+            {
+              "text": "汇率波动只能说明货币的供需可能发生变化，比如外资大幅流出导致人民币贬值，或者政策不及预期导致外资大幅流出，或者其他事件因素影响导致外资大幅流出。所以看汇率做操作本质上是比较片面的。\n\n\n汇率要看的是异常波动而不是升值或者贬值本身"
+            }
+          ],
+          "level": 4,
+          "id": "content-3"
+        },
+        {
+          "type": "image",
+          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/7khso1m2wmcy7z.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "alt": "image/png",
+          "width": 448,
+          "height": 252,
+          "id": "content-4"
+        }
+      ]
+    }
+  ],
+  "sourceUrl": "https://appiyyelntm5315.h5.xiaoeknow.com/p/course/text/i_671fabfde4b0694c94f40c7d?community_id=c_671f26b07b233_P0ciJkLo1230&product_id=course_2o3TxYfx73ioua9ESafFbkhXx7R",
+  "sourceType": "图文"
+}

@@ -1,0 +1,34 @@
+{
+  "sections": [
+    {
+      "id": "original",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "误区：首先低吸不等于抄底，低吸是拣便宜的筹码。",
+          "runs": [
+            {
+              "text": "误区：首先低吸不等于抄底，低吸是拣便宜的筹码。",
+              "strong": true,
+              "color": "#ff0000"
+            }
+          ],
+          "id": "content-1"
+        },
+        {
+          "type": "p",
+          "text": "低吸不是一定要买在最低点，是通过观察发现盘中空头集中宣泄之后大资金来逆势承接，进而顺势买入的动作，没有人能一定抄在最低点，控制仓位分批低吸才是首选。",
+          "runs": [
+            {
+              "text": "低吸不是一定要买在最低点，是通过观察发现盘中空头集中宣泄之后大资金来逆势承接，进而顺势买入的动作，没有人能一定抄在最低点，控制仓位分批低吸才是首选。",
+              "strong": true
+            }
+          ],
+          "id": "content-2"
+        }
+      ]
+    }
+  ],
+  "sourceUrl": "https://appiyyelntm5315.h5.xiaoeknow.com/p/course/text/i_671faed1e4b0694c94f40d39?community_id=c_671f26b07b233_P0ciJkLo1230&product_id=course_2o3TxYfx73ioua9ESafFbkhXx7R",
+  "sourceType": "图文"
+}

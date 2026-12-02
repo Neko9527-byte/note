@@ -1,0 +1,93 @@
+{
+  "sections": [
+    {
+      "id": "original",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/ior332m2t7ww6b.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "alt": "image/png",
+          "width": 448,
+          "height": 252,
+          "id": "content-1"
+        },
+        {
+          "type": "p",
+          "text": "1.顶背离：可以看到，这个情况的特点是第二波拉升的红柱MACD量能比第一次拉升的红柱MACD量能低，那么就是说明一个问题，拉升的量能不够，正常来说拉升价格越高，所需要的量能应该越大。量能不够的话，就说明了后续会很快就回落，可以理解为拉高套人的情况，俗称顶背离。",
+          "runs": [
+            {
+              "text": "1.",
+              "strong": true,
+              "color": "rgba(0,0,0,0.9)"
+            },
+            {
+              "text": "顶背离",
+              "strong": true,
+              "color": "#ff0000",
+              "background": "#fffb00"
+            },
+            {
+              "text": "：可以看到，这个情况的特点是第二波拉升的红柱MACD量能比第一次拉升的红柱MACD量能低，那么就是说明一个问题，拉升的量能不够，正常来说拉升价格越高，所需要的量能应该越大。量能不够的话，就说明了后续会很快就回落，可以理解为拉高套人的情况，俗称顶背离。",
+              "strong": true,
+              "color": "rgba(0,0,0,0.9)"
+            }
+          ],
+          "id": "content-2"
+        },
+        {
+          "type": "image",
+          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/0b7v8em2t7x9zc.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "alt": "image/png",
+          "width": 448,
+          "height": 252,
+          "id": "content-3"
+        },
+        {
+          "type": "p",
+          "text": "2.底背离：这种形态就是寻找一个当天低点的情况，下杀逼空，那么这里是很好的一个介入点。这个情况的特点是股价下跌，但是第二次MACD量能柱比第一次要低，说明了成交的量逐步减少，空头力量减弱，适合用于寻找当天的一个低点。",
+          "runs": [
+            {
+              "text": "2.",
+              "strong": true,
+              "color": "rgba(0,0,0,0.9)"
+            },
+            {
+              "text": "底背离",
+              "strong": true,
+              "color": "#ff0000",
+              "background": "#fffb00"
+            },
+            {
+              "text": "：这种形态就是寻找一个当天低点的情况，下杀逼空，那么这里是很好的一个介入点。这个情况的特点是股价下跌，但是第二次MACD量能柱比第一次要低，说明了成交的量逐步减少，空头力量减弱，适合用于寻找当天的一个低点。",
+              "strong": true,
+              "color": "rgba(0,0,0,0.9)"
+            }
+          ],
+          "id": "content-4"
+        },
+        {
+          "type": "image",
+          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/kgvrdrm2t7xu8w.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "alt": "image/png",
+          "width": 448,
+          "height": 252,
+          "id": "content-5"
+        },
+        {
+          "type": "p",
+          "text": "我们可以来看一下，如果资金拉升的动作很明显，MACD的量柱会一次比一次高。正所谓量价齐升，价格上去了，量能也应该跟着上去，这样才是最为合理的走势。",
+          "runs": [
+            {
+              "text": "我们可以来看一下，如果资金拉升的动作很明显，MACD的量柱会一次比一次高。正所谓量价齐升，价格上去了，量能也应该跟着上去，这样才是最为合理的走势。",
+              "strong": true,
+              "color": "rgba(0,0,0,0.9)"
+            }
+          ],
+          "id": "content-6"
+        }
+      ]
+    }
+  ],
+  "sourceUrl": "https://appiyyelntm5315.h5.xiaoeknow.com/p/course/text/i_671fb859e4b023c05899aa76?community_id=c_671f26b07b233_P0ciJkLo1230&product_id=course_2o3TxYfx73ioua9ESafFbkhXx7R",
+  "sourceType": "图文"
+}

@@ -1,0 +1,362 @@
+{
+  "sections": [
+    {
+      "id": "original",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "众所周知，再A股的市场里，题材股可谓是走出过各种牛股，很多大妖最初都源自于题材的表现，那么如何区分题材，识别各类题材的含金量是短线选手的重中之重，今天就简单聊聊。",
+          "level": 3,
+          "id": "content-1"
+        },
+        {
+          "type": "heading",
+          "text": "首先，题材不同于行业，题材往往都具有事件驱动的因素，通常被称为题材。",
+          "level": 3,
+          "id": "content-2"
+        },
+        {
+          "type": "heading",
+          "text": "一、题材是诞生牛股的温床，所以很多题材才能出短线牛股，参考的也正是业绩和价值，或者说是预期。",
+          "level": 3,
+          "id": "content-3"
+        },
+        {
+          "type": "heading",
+          "text": "二、往往很多小资金能够快速做大，最主要的还是踏准了题材的风口/",
+          "level": 3,
+          "id": "content-4"
+        },
+        {
+          "type": "heading",
+          "text": "三、题材分类：价值型和价格型或者是业绩预期型和价格预期型。",
+          "runs": [
+            {
+              "text": "三、题材分类："
+            },
+            {
+              "text": "价值型和价格型或者是业绩预期型和价格预期型。",
+              "color": "#e13c39"
+            }
+          ],
+          "level": 3,
+          "id": "content-5"
+        },
+        {
+          "type": "heading",
+          "text": "四、题材的玩法很多，打板、趋势、波段等等。",
+          "level": 3,
+          "id": "content-6"
+        },
+        {
+          "type": "heading",
+          "text": "五、做题材要学会了解几个基本要素：重大轻小、喜新厌旧、去弱留强，本质上是要聚焦核心、锁定核心。",
+          "level": 3,
+          "id": "content-7"
+        },
+        {
+          "type": "heading",
+          "text": "六、做题材，一定要学会“419”，不要长情，该落袋为安就一定要落袋为安，否则容易赚了之后又爆亏。",
+          "level": 3,
+          "id": "content-8"
+        },
+        {
+          "type": "heading",
+          "text": "以上是对，题材的简单描述和简单操作原则。",
+          "level": 3,
+          "id": "content-9"
+        },
+        {
+          "type": "heading",
+          "text": "做题材都是基于对于未来的预期，比如业绩预期，或者炒作预期，业绩预期的要看公司，炒作预期的看的是炒作噱头。",
+          "level": 3,
+          "id": "content-10"
+        },
+        {
+          "type": "heading",
+          "text": "就拿业绩预期来说，很多时候业绩出现，大幅增长，股价反而是直接暴跌？核心就是源自于预期的兑现。当结果出来的时候就没什么值得留恋的了，所以认清预期和现实，两码事非常重要，否则就是业绩出来了，你去追高结果就是站在高高的山岗上。",
+          "level": 3,
+          "id": "content-11"
+        },
+        {
+          "type": "heading",
+          "text": "业绩预期向好而导致股价的上升，这种实际发生的表现在上市公司中对股价进行炒作的事件多有发生，回顾近两年的就不难发现。",
+          "runs": [
+            {
+              "text": "业绩预期向好而导致股价的上升，",
+              "color": "#e13c39",
+              "background": "#f8f8f8"
+            },
+            {
+              "text": "这种实际发生的表现在上市公司中对股价进行炒作的事件多有发生，回顾近两年的就不难发现。",
+              "color": "#333333",
+              "background": "#f8f8f8"
+            }
+          ],
+          "level": 3,
+          "id": "content-12"
+        },
+        {
+          "type": "heading",
+          "text": "去年的正丹股份，因为TMA龙头停产，导致商品价格暴涨，龙二受益，股价在三个月内翻10倍。",
+          "runs": [
+            {
+              "text": "去年的正丹股份，因为TMA龙头停产，导致商品价格暴涨，龙二受益，股价在三个月内翻10倍。",
+              "color": "#333333",
+              "background": "#f8f8f8"
+            }
+          ],
+          "level": 3,
+          "id": "content-13"
+        },
+        {
+          "type": "image",
+          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/default/cMI5eMD1751801786dR.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "alt": "image.png",
+          "id": "content-14"
+        },
+        {
+          "type": "heading",
+          "text": "今年的三月份，受益于PCB的原材料需求增长，化工原料涨价，中毅达三个月涨5倍。",
+          "runs": [
+            {
+              "text": "今年的三月份，受益于PCB的原材料需求增长，化工原料涨价，中毅达三个月涨5倍。",
+              "color": "#333333",
+              "background": "#f8f8f8"
+            }
+          ],
+          "level": 3,
+          "id": "content-15"
+        },
+        {
+          "type": "image",
+          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/default/cdKMaHZ1751801786IL.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "alt": "image.png",
+          "id": "content-16"
+        },
+        {
+          "type": "heading",
+          "text": "业绩预期增长型催生的事件包括：一般性政策，新科技、新发明、新的商业模式，重组资产注入并购，被借壳，业绩高增长或扭亏，大股东或管理层变更，产品涨价，新事件发生带来的业绩改变预期；",
+          "runs": [
+            {
+              "text": "业绩预期增长型催生的事件包括：一般性政策，新科技、新发明、新的商业模式，重组资产注入并购，被借壳，业绩高增长或扭亏，大股东或管理层变更，产品涨价，新事件发生带来的业绩改变预期；",
+              "color": "#e74f4c"
+            }
+          ],
+          "level": 3,
+          "id": "content-17"
+        },
+        {
+          "type": "heading",
+          "text": "股价上涨预期催生的事件包括：股东增持，超跌、定增，次新股，包括最早以前喜欢炒作的高送转填权，跟庄，龙虎榜名人溢价概念等等等等。",
+          "runs": [
+            {
+              "text": "股价上涨预期催生的事件包括："
+            },
+            {
+              "text": "股东增持，超跌、定增，次新股，包括最早以前喜欢炒作的高送转填权，跟庄，龙虎榜名人溢价概念等等等等。",
+              "color": "#e74f4c"
+            }
+          ],
+          "level": 3,
+          "id": "content-18"
+        },
+        {
+          "type": "heading",
+          "text": "对重点题材的解析",
+          "level": 2,
+          "id": "content-19"
+        },
+        {
+          "type": "heading",
+          "text": "讲完题材的分类，那么我们就再对各类重点题材进行解析。 对于政策类的题材：政策一直是影响行业、公司甚至整个股市发展和荣衰的一股重要力量。",
+          "runs": [
+            {
+              "text": "讲完题材的分类，那么我们就再对各类重点题材进行解析。 对于政策类的题材："
+            },
+            {
+              "text": "政策一直是影响行业、公司甚至整个股市发展和荣衰的一股重要力量。",
+              "color": "#e13c39"
+            }
+          ],
+          "level": 2,
+          "id": "content-20"
+        },
+        {
+          "type": "heading",
+          "text": "大家都知道A股是政策市，这是非常合理且正确的判断。A股的诞生其实就是政策的直接结果，也一直扮演着为国企脱困为经济转型助力的角色。（可以去了解一下当初我们设立股市的初衷就明白了，为国有企业融资） 这其中最大的核心要素是由国家的体制决定的。政府掌握的全国的大部分资源，一举一动都能影响各行各业的利益，上市公司自然更是深受其影响，这是我们资本市场政策市背后的根本原因。在很长一段时间内将不可能发生改变，甚至说国体不变，这种情况就会一直延续的。",
+          "level": 2,
+          "id": "content-21"
+        },
+        {
+          "type": "heading",
+          "text": "既然如此，在我们这种特殊国情下，炒政策自然是股市投资者明智且无比正确的选择，历史也反复的告诉我们，炒股要听D话跟D走，只有这样才能获利丰厚的回报。那么资本市场上的政策一般有",
+          "runs": [
+            {
+              "text": "既然如此，在我们这种特殊国情下，炒政策自然是股市投资者明智且无比正确的选择，历史也反复的告诉我们，炒股要听D话跟D走，只有这样才能获"
+            },
+            {
+              "text": "利丰",
+              "href": "https://www.tgb.cn/new/stockbar/barRedirect?stockName=%E5%88%A9%E4%B8%B0"
+            },
+            {
+              "text": "厚的回报。"
+            },
+            {
+              "text": "那么资本市场上的政策一般有",
+              "color": "#e13c39"
+            }
+          ],
+          "level": 2,
+          "id": "content-22"
+        },
+        {
+          "type": "heading",
+          "text": "综合性国策：比如西部大开发战略，京津冀协同发展战略，上海自贸区的设立，一带一路，4万亿基建投资，雄安新区等等这些都属于国策方面的；",
+          "runs": [
+            {
+              "text": "综合性国策："
+            },
+            {
+              "text": "比如",
+              "color": "#e13c39"
+            },
+            {
+              "text": "西部大开发",
+              "href": "https://www.tgb.cn/new/stockbar/other/barRedirect?type=1&&gnName=%E8%A5%BF%E9%83%A8%E5%A4%A7%E5%BC%80%E5%8F%91",
+              "color": "#e13c39"
+            },
+            {
+              "text": "战略，京津冀协同发展战略，",
+              "color": "#e13c39"
+            },
+            {
+              "text": "上海自贸区",
+              "href": "https://www.tgb.cn/new/stockbar/other/barRedirect?type=1&&gnName=%E4%B8%8A%E6%B5%B7%E8%87%AA%E8%B4%B8%E5%8C%BA",
+              "color": "#e13c39"
+            },
+            {
+              "text": "的设立，",
+              "color": "#e13c39"
+            },
+            {
+              "text": "一带一路",
+              "href": "https://www.tgb.cn/new/stockbar/barRedirect?stockName=%E4%B8%80%E5%B8%A6%E4%B8%80%E8%B7%AF",
+              "color": "#e13c39"
+            },
+            {
+              "text": "，4万亿基建投资，",
+              "color": "#e13c39"
+            },
+            {
+              "text": "雄安新区",
+              "href": "https://www.tgb.cn/new/stockbar/other/barRedirect?type=1&&gnName=%E9%9B%84%E5%AE%89%E6%96%B0%E5%8C%BA",
+              "color": "#e13c39"
+            },
+            {
+              "text": "等等这些都属于国策方面的；",
+              "color": "#e13c39"
+            }
+          ],
+          "level": 2,
+          "id": "content-23"
+        },
+        {
+          "type": "heading",
+          "text": "货币性政策：像加息，降准这一类的政策；",
+          "runs": [
+            {
+              "text": "货币性政策："
+            },
+            {
+              "text": "像加息，降准这一类的政策；",
+              "color": "#e13c39"
+            }
+          ],
+          "level": 2,
+          "id": "content-24"
+        },
+        {
+          "type": "heading",
+          "text": "行业性政策：像健康中国，美丽中国，人工智能，新能源，低空经济、商业航天、深海经济等等这些；",
+          "runs": [
+            {
+              "text": "行业性政策："
+            },
+            {
+              "text": "像",
+              "color": "#e13c39"
+            },
+            {
+              "text": "健康中国",
+              "href": "https://www.tgb.cn/new/stockbar/other/barRedirect?type=1&&gnName=%E5%81%A5%E5%BA%B7%E4%B8%AD%E5%9B%BD",
+              "color": "#e13c39"
+            },
+            {
+              "text": "，美丽中国，",
+              "color": "#e13c39"
+            },
+            {
+              "text": "人工智能",
+              "href": "https://www.tgb.cn/new/stockbar/other/barRedirect?type=1&&gnName=%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD",
+              "color": "#e13c39"
+            },
+            {
+              "text": "，新能源，",
+              "color": "#e13c39"
+            },
+            {
+              "text": "低空经济",
+              "href": "https://www.tgb.cn/new/stockbar/other/barRedirect?type=1&&gnName=%E4%BD%8E%E7%A9%BA%E7%BB%8F%E6%B5%8E",
+              "color": "#e13c39"
+            },
+            {
+              "text": "、",
+              "color": "#e13c39"
+            },
+            {
+              "text": "商业航天",
+              "href": "https://www.tgb.cn/new/stockbar/other/barRedirect?type=1&&gnName=%E5%95%86%E4%B8%9A%E8%88%AA%E5%A4%A9",
+              "color": "#e13c39"
+            },
+            {
+              "text": "、深海经济等等这些；",
+              "color": "#e13c39"
+            }
+          ],
+          "level": 2,
+          "id": "content-25"
+        },
+        {
+          "type": "heading",
+          "text": "制度性的改变：比如A股实行的注册制，沪港通，IPO新政，调降印花税等等这些都是。",
+          "runs": [
+            {
+              "text": "制度性的改变："
+            },
+            {
+              "text": "比如A股实行的注册制，沪港通，IPO新政，调降印花税等等这些都是。",
+              "color": "#e13c39"
+            }
+          ],
+          "level": 2,
+          "id": "content-26"
+        },
+        {
+          "type": "heading",
+          "text": "所以说，题材行情的大小，以及对个股的催化效果，是根据题材自身重量级别相关，所以我们要学会识别题材、分类题材、综合分析，才能对于题材的核心龙头有一定的深入理解。",
+          "runs": [
+            {
+              "text": "所以说，题材行情的大小，以及对个股的催化效果，是根据题材自身重量级别相关，所以我们要学会识别题材、分类题材、综合分析，才能对于题材的核心龙头有一定的深入理解。",
+              "color": "#e13c39"
+            }
+          ],
+          "level": 2,
+          "id": "content-27"
+        }
+      ]
+    }
+  ],
+  "sourceUrl": "https://appiyyelntm5315.h5.xiaoeknow.com/p/course/text/i_686a5fc3e4b0694ca0d8d8db?community_id=c_671f26b07b233_P0ciJkLo1230&product_id=course_2o3TxYfx73ioua9ESafFbkhXx7R",
+  "sourceType": "图文"
+}

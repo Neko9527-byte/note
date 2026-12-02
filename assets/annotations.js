@@ -131,7 +131,7 @@ export function updateMarks(units, notes, previous) {
       const text = unit.text.slice(start, end);
       const primary = pieces.find((piece) => piece.start <= start && piece.end >= end);
       if (!primary) {
-        content.append(text);
+        content.append(unit.renderRange ? unit.renderRange(start, end) : text);
         continue;
       }
       const mark = document.createElement('mark');
@@ -141,7 +141,7 @@ export function updateMarks(units, notes, previous) {
       mark.tabIndex = 0;
       mark.setAttribute('role', 'button');
       mark.setAttribute('aria-label', '编辑划线笔记：' + text);
-      mark.textContent = text;
+      mark.append(unit.renderRange ? unit.renderRange(start, end, false) : text);
       content.append(mark);
     }
     unit.node.replaceChildren(content);

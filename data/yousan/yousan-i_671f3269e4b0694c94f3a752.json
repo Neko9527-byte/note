@@ -1,0 +1,246 @@
+{
+  "sections": [
+    {
+      "id": "original",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "周期：市场经济的好坏也是一个周期，纵观历史每个朝代的兴衰交替，都会呈现出波浪的形式，现代社会经济也会出现周期性。我们用美林时钟来定义可以分为四个区间：复苏期、过热期、滞涨期、衰退期。",
+          "level": 3,
+          "id": "content-1"
+        },
+        {
+          "type": "image",
+          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/9audr9m2snja1f.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "alt": "image/png",
+          "width": 448,
+          "height": 252,
+          "id": "content-2"
+        },
+        {
+          "type": "heading",
+          "text": "具体特征可参照上图！",
+          "level": 3,
+          "id": "content-3"
+        },
+        {
+          "type": "heading",
+          "text": "我们的市场经济，从行业顺周期和逆周期角度来看可以进行分类。",
+          "runs": [
+            {
+              "text": "我们的市场经济，从行业顺周期和逆周期角度来看可以进行分类。",
+              "color": "#e60000"
+            }
+          ],
+          "level": 3,
+          "id": "content-4"
+        },
+        {
+          "type": "heading",
+          "text": "顺周期行业：行业的表现往往与经济周期的波动密切相关，因此在投资时需要考虑宏观经济的走势。",
+          "runs": [
+            {
+              "text": "顺周期行业："
+            },
+            {
+              "text": "行业的表现往往与经济周期的波动密切相关，因此在投资时需要考虑宏观经济的走势。",
+              "color": "#060607"
+            }
+          ],
+          "level": 3,
+          "id": "content-5"
+        },
+        {
+          "type": "heading",
+          "text": "资源类：有色金属{稀土、铜、铝等}、能源（煤炭、石油等）、化工",
+          "runs": [
+            {
+              "text": "资源类",
+              "color": "#e60000"
+            },
+            {
+              "text": "："
+            },
+            {
+              "text": "有色金属{稀土、铜、铝等}、能源（煤炭、石油等）、化工",
+              "color": "#0066cc"
+            }
+          ],
+          "level": 3,
+          "id": "content-6"
+        },
+        {
+          "type": "heading",
+          "text": "制造业：房地产（钢铁、建材（水泥、玻璃纤维、家电）、工程机械）",
+          "runs": [
+            {
+              "text": "制造业",
+              "color": "#e60000"
+            },
+            {
+              "text": "："
+            },
+            {
+              "text": "房地产（钢铁、建材（水泥、玻璃纤维、家电）、工程机械）",
+              "color": "#0066cc"
+            }
+          ],
+          "level": 3,
+          "id": "content-7"
+        },
+        {
+          "type": "heading",
+          "text": "消费类：(汽车、家电、食品等)",
+          "runs": [
+            {
+              "text": "消费类",
+              "color": "#e60000"
+            },
+            {
+              "text": "："
+            },
+            {
+              "text": "(汽车、家电、食品等)",
+              "color": "#0066cc"
+            }
+          ],
+          "level": 3,
+          "id": "content-8"
+        },
+        {
+          "type": "heading",
+          "text": "金融业：银行、保险",
+          "runs": [
+            {
+              "text": "金融业",
+              "color": "#e60000"
+            },
+            {
+              "text": "："
+            },
+            {
+              "text": "银行、保险",
+              "color": "#0066cc"
+            }
+          ],
+          "level": 3,
+          "id": "content-9"
+        },
+        {
+          "type": "heading",
+          "text": "当市场经济变差，刚性行业会更加受益，这些往往会有一定程度的防御特征，在经济波动中提供一定程度的稳定性。",
+          "level": 3,
+          "id": "content-10"
+        },
+        {
+          "type": "heading",
+          "text": "教育：学生教育或者成人教育",
+          "runs": [
+            {
+              "text": "教育",
+              "color": "#e60000"
+            },
+            {
+              "text": "："
+            },
+            {
+              "text": "学生教育或者成人教育",
+              "color": "#0066cc"
+            }
+          ],
+          "level": 3,
+          "id": "content-11"
+        },
+        {
+          "type": "heading",
+          "text": "医疗：经济衰退，但对于医疗服务仍然是必要的",
+          "runs": [
+            {
+              "text": "医疗",
+              "color": "#e60000"
+            },
+            {
+              "text": "："
+            },
+            {
+              "text": "经济衰退，但对于医疗服务仍然是必要的",
+              "color": "#0066cc"
+            }
+          ],
+          "level": 3,
+          "id": "content-12"
+        },
+        {
+          "type": "heading",
+          "text": "娱乐：经济不景气，寻找低成本的消费，游戏、电影等",
+          "runs": [
+            {
+              "text": "娱乐",
+              "color": "#e60000"
+            },
+            {
+              "text": "："
+            },
+            {
+              "text": "经济不景气，寻找低成本的消费，游戏、电影等",
+              "color": "#0066cc"
+            }
+          ],
+          "level": 3,
+          "id": "content-13"
+        },
+        {
+          "type": "heading",
+          "text": "公共事业：水、电、气、铁路运输等",
+          "runs": [
+            {
+              "text": "公共事业",
+              "color": "#e60000"
+            },
+            {
+              "text": "："
+            },
+            {
+              "text": "水、电、气、铁路运输等",
+              "color": "#0066cc"
+            }
+          ],
+          "level": 3,
+          "id": "content-14"
+        },
+        {
+          "type": "heading",
+          "text": "殡葬服务：这是一个无论经济如何都会持续存在的行业，因为对这些服务的需求是不可避免的",
+          "runs": [
+            {
+              "text": "殡葬服务",
+              "color": "#e60000"
+            },
+            {
+              "text": "："
+            },
+            {
+              "text": "这是一个无论经济如何都会持续存在的行业，因为对这些服务的需求是不可避免的",
+              "color": "#0066cc"
+            }
+          ],
+          "level": 3,
+          "id": "content-15"
+        },
+        {
+          "type": "p",
+          "text": "这里提示一点，每个行业的周期和市场经济都会有所差别，有些周期来临快，有些来临慢，反映到市场上就是先涨或者后涨的区别。不同周期资金选择的也不一样，我们做交易去了解周期是为了踏准节奏，避免在周期尚未来临的时候盲目操作。",
+          "runs": [
+            {
+              "text": "这里提示一点，每个行业的周期和市场经济都会有所差别，有些周期来临快，有些来临慢，反映到市场上就是先涨或者后涨的区别。不同周期资金选择的也不一样，我们做交易去了解周期是为了踏准节奏，避免在周期尚未来临的时候盲目操作。",
+              "strong": true
+            }
+          ],
+          "id": "content-16"
+        }
+      ]
+    }
+  ],
+  "sourceUrl": "https://appiyyelntm5315.h5.xiaoeknow.com/p/course/text/i_671f3269e4b0694c94f3a752?community_id=c_671f26b07b233_P0ciJkLo1230&product_id=course_2o3TxYfx73ioua9ESafFbkhXx7R",
+  "sourceType": "图文"
+}

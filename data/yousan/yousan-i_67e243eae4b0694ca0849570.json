@@ -1,0 +1,371 @@
+{
+  "sections": [
+    {
+      "id": "original",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "年后这波以DS和机器人为核心题材的反弹行情，伴随着高标的走弱和负反馈，以及指数的短期见顶，基本可以宣告结束。场内的机构、游资、部分散户以及赚了一波大的，吃干抹净撒丫子走人了。",
+          "runs": [
+            {
+              "text": "年后这波以DS和机器人为核心题材的反弹行情，伴随着高标的走弱和负反馈，以及指数的短期见顶，基本可以宣告结束。场内的机构、游资、部分散户以及赚了一波大的，吃干抹净撒丫子走人了。",
+              "color": "#0066cc"
+            }
+          ],
+          "level": 3,
+          "id": "content-1"
+        },
+        {
+          "type": "heading",
+          "text": "而接下来市场风格将从游资主导的结构性行情当中，转变为以机构为主的价值成长类行情。所以策略上需要转变，需要重新定义下一段市场的行情。乱花渐欲迷人眼，在年后这波行情当中很多人靠着买科技大赚特赚，如果接下来仍然抱着这样的幻想来做交易，怎么赚的就会怎么吐回去。所以，改变先从思路转变开始。",
+          "runs": [
+            {
+              "text": "而接下来市场风格将从游资主导的结构性行情当中，转变为以机构为主的价值成长类行情。所以策略上需要转变，需要重新定义下一段市场的行情。乱花渐欲迷人眼，在年后这波行情当中很多人靠着买科技大赚特赚，如果接下来仍然抱着这样的幻想来做交易，怎么赚的就会怎么吐回去。所以，改变先从思路转变开始。",
+              "strong": true
+            }
+          ],
+          "level": 3,
+          "id": "content-2"
+        },
+        {
+          "type": "heading",
+          "text": "一、宏观经济和政策",
+          "runs": [
+            {
+              "text": "一、宏观经济和政策",
+              "strong": true,
+              "color": "#e60000"
+            }
+          ],
+          "level": 3,
+          "id": "content-3"
+        },
+        {
+          "type": "heading",
+          "text": "分为两个部分：现实情况和未来预期",
+          "runs": [
+            {
+              "text": "分为两个部分：现实情况和未来预期",
+              "strong": true
+            }
+          ],
+          "level": 3,
+          "id": "content-4"
+        },
+        {
+          "type": "heading",
+          "text": "现实情况：经济弱复苏、CPI、PPI、PMI、社融、出口数据等均显示当前市场经济仍处于弱复苏的极端，甚至略有不及预期。",
+          "runs": [
+            {
+              "text": "现实情况：经济弱复苏、CPI、PPI、PMI、社融、出口数据等均显示当前市场经济仍处于弱复苏的极端，甚至略有不及预期。",
+              "color": "#e60000"
+            }
+          ],
+          "level": 3,
+          "id": "content-5"
+        },
+        {
+          "type": "heading",
+          "text": "未来预期：",
+          "runs": [
+            {
+              "text": "未来预期：",
+              "strong": true,
+              "color": "#e60000"
+            }
+          ],
+          "level": 3,
+          "id": "content-6"
+        },
+        {
+          "type": "heading",
+          "text": "超预期：二季度公布核心经济数据有较高的改善情况，那么等待老美和央妈降准降息之后，预期二季度会出现经济底。",
+          "runs": [
+            {
+              "text": "超预期",
+              "strong": true,
+              "color": "#e60000"
+            },
+            {
+              "text": "：二季度公布核心经济数据有较高的改善情况，那么等待老美和央妈降准降息之后，预期二季度会出现经济底。",
+              "color": "#e60000"
+            }
+          ],
+          "level": 3,
+          "id": "content-7"
+        },
+        {
+          "type": "heading",
+          "text": "符合预期：二季度公布核心经济数据继续保持弱修复，那么下半年伴随着老美和央妈的降准降息之后，三、四季度出现经济底。",
+          "runs": [
+            {
+              "text": "符合预期",
+              "strong": true,
+              "color": "#e60000"
+            },
+            {
+              "text": "：二季度公布核心经济数据继续保持弱修复，那么下半年伴随着老美和央妈的降准降息之后，三、四季度出现经济底。",
+              "color": "#e60000"
+            }
+          ],
+          "level": 3,
+          "id": "content-8"
+        },
+        {
+          "type": "heading",
+          "text": "不及预期：二季度公布核心数据修复不及预期，即便是下半年伴随着老美和央妈的降准降息之后，下半年可看到结构性行情，明年出现经济底。",
+          "runs": [
+            {
+              "text": "不及预期",
+              "strong": true,
+              "color": "#e60000"
+            },
+            {
+              "text": "：二季度公布核心数据修复不及预期，即便是下半年伴随着老美和央妈的降准降息之后，下半年可看到结构性行情，明年出现经济底。",
+              "color": "#e60000"
+            }
+          ],
+          "level": 3,
+          "id": "content-9"
+        },
+        {
+          "type": "heading",
+          "text": "综合目前国内外局势，中美博弈、以及国内公募、私募、社保、险资的展望观点，继续走弱修复的概率较高，不及预期和超预期的概率都较低。",
+          "level": 3,
+          "id": "content-10"
+        },
+        {
+          "type": "heading",
+          "text": "宏观政策主要以两条线为主，大科技和大消费，今年工作会议目标5%，想要在地产着陆、出口前景存在不确定性的前提下，就要发挥国内内循环的优势，通过拉动大消费、加大科技建设投入，来促进国内的生产总值提升。所以未来的故事也是围绕着大消费和大科技来看。",
+          "level": 3,
+          "id": "content-11"
+        },
+        {
+          "type": "heading",
+          "text": "大消费的主要锚：以旧换新、增加信贷，消费贷等方式，提高居民收入、保障人民的生活水平，解决上有老下有小的难题，让更多的中年人和老年人释放消费动力。",
+          "level": 3,
+          "id": "content-12"
+        },
+        {
+          "type": "heading",
+          "text": "大科技的主要锚：以AI和机器人为代表的上中下游、发挥新质生产力的各类行业（深海科技、商业航天、低空经济、合成生物、无人驾驶等）为主要方向的力量。",
+          "level": 3,
+          "id": "content-13"
+        },
+        {
+          "type": "heading",
+          "text": "关于的消费最主要问题在于，提升大众的消费信心，而信心来自于：提高收入和降低贷款利率、光靠信贷，光靠各种补贴不现实，大多数人缺的不是分期，缺的是首付。当然这个需要分阶层去看，看看上边是通过刺激高消费人群的消费能力，进而带动中产群众提高收入等，还是其他的方法。",
+          "level": 3,
+          "id": "content-14"
+        },
+        {
+          "type": "heading",
+          "text": "消费说到底分为必选消费和可选消费，对于大众群体，必选消费是根本，娱乐为辅，主要覆盖衣食住行、生活必需品等，但同样的消费降级的现象也很明显，比如拼多多的市值水涨船高，蜜雪上市就破千亿等。对于中产以上的群体来说，娱乐消费为主，可以理解为消费升级，所以最近各种科技家电在高收入群体里是非常受欢迎的，华为系、小米跑车、蔚来等品牌车企的销量很好，最主要的还是这些国产品牌品质消费被国内中产以上的认可，传统豪华车企反而逐渐被替代，从小米和赛力斯的市值就能发现，都是水涨船高。",
+          "level": 3,
+          "id": "content-15"
+        },
+        {
+          "type": "image",
+          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/nd25evm8o1vdim.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "alt": "image/png",
+          "id": "content-16"
+        },
+        {
+          "type": "image",
+          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/f0zf6hm8o1vlz5.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "alt": "image/png",
+          "id": "content-17"
+        },
+        {
+          "type": "image",
+          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/xs6lzsm8o1vwm5.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "alt": "image/png",
+          "id": "content-18"
+        },
+        {
+          "type": "heading",
+          "text": "二、资金流动性",
+          "runs": [
+            {
+              "text": "二、资金流动性",
+              "strong": true,
+              "color": "#e60000"
+            }
+          ],
+          "level": 3,
+          "id": "content-19"
+        },
+        {
+          "type": "heading",
+          "text": "分为两个部分：供给端和需求端",
+          "runs": [
+            {
+              "text": "分为两个部分：供给端和需求端",
+              "strong": true
+            }
+          ],
+          "level": 3,
+          "id": "content-20"
+        },
+        {
+          "type": "heading",
+          "text": "股票的价格想持续攀升，很简单，只要有钱就能涨，所以从资金供需两端的流动性去分析市场也有一定的前瞻性。",
+          "runs": [
+            {
+              "text": "股票的价格想持续攀升，很简单，只要有钱就能涨，所以从资金供需两端的流动性去分析市场也有一定的前瞻性。",
+              "color": "#e60000"
+            }
+          ],
+          "level": 3,
+          "id": "content-21"
+        },
+        {
+          "type": "heading",
+          "text": "伴随着去年下半年来的一波924行情，让更多人看到了A股股票市场的赚钱效应，同样的公募权益的新发再次回升，融资业务创出阶段历史新高，成交量维持万亿以上水平，股票型ETF呈现净流入的水平。",
+          "level": 3,
+          "id": "content-22"
+        },
+        {
+          "type": "heading",
+          "text": "但，伴随着本轮行情的结束，上期和本期资金的供给和需求都呈现出一定的变化。",
+          "level": 3,
+          "id": "content-23"
+        },
+        {
+          "type": "heading",
+          "text": "供给端：公募新发份额扩大，但融资业务流入减缓，股票型ETF净赎回增加 ，上市公司回购减少。需求端：股权融资减少，产业资本净减持增多，南向资金净流入减少。供需两端均减弱，那么股票市场同样的流动性也会减少。也就是说，A股二季度的流动性有减少的趋势。",
+          "level": 3,
+          "id": "content-24"
+        },
+        {
+          "type": "image",
+          "src": "https://wechatapppro-cos.cdn.xiaoe-materials.com/appiyyelntm5315/image/u_671f26c63de8d_Lu4ThhSZ4Q/92h4ahm8o1x2uq.png?imageView2/2/q/100%7CimageMogr2/ignore-error/1",
+          "alt": "image/png",
+          "id": "content-25"
+        },
+        {
+          "type": "heading",
+          "text": "通过以上内容，对于二季度这个政策空窗期，制定交易策略",
+          "runs": [
+            {
+              "text": "通过以上内容，对于二季度这个政策空窗期，制定交易策略",
+              "strong": true
+            }
+          ],
+          "level": 3,
+          "id": "content-26"
+        },
+        {
+          "type": "heading",
+          "text": "三、长线趋势：",
+          "runs": [
+            {
+              "text": "三、长线趋势：",
+              "strong": true,
+              "color": "#e60000"
+            }
+          ],
+          "level": 3,
+          "id": "content-27"
+        },
+        {
+          "type": "heading",
+          "text": "1、布局防御：高股息类：煤炭、电力、石油、中字头等",
+          "runs": [
+            {
+              "text": "1",
+              "strong": true,
+              "underline": true,
+              "color": "#ff0000"
+            },
+            {
+              "text": "、布局防御：高股息类：煤炭、电力、石油、中字头等",
+              "underline": true,
+              "color": "#ff0000"
+            }
+          ],
+          "level": 3,
+          "id": "content-28"
+        },
+        {
+          "type": "heading",
+          "text": "2、做机构的业绩抱团：成长类具备业绩支撑的行业、可以是科技方向、传统行业的反转（比如地产、化工、有色等），关注周期拐点行业率先有业绩改善的个股。",
+          "runs": [
+            {
+              "text": "2、做机构的业绩抱团：成长类具备业绩支撑的行业、可以是科技方向、传统行业的反转（比如地产、化工、有色等），关注周期拐点行业率先有业绩改善的个股。",
+              "underline": true,
+              "color": "#ff0000"
+            }
+          ],
+          "level": 3,
+          "id": "content-29"
+        },
+        {
+          "type": "heading",
+          "text": "3、周期类：风光锂（风电、光伏、锂电）、地产、消费类、医药、游戏、教育等和市场经济修复预期有相关性的行业。",
+          "runs": [
+            {
+              "text": "3、周期类：风光锂（风电、光伏、锂电）、地产、消费类、医药、游戏、教育等和市场经济修复预期有相关性的行业。",
+              "underline": true,
+              "color": "#ff0000"
+            }
+          ],
+          "level": 3,
+          "id": "content-30"
+        },
+        {
+          "type": "heading",
+          "text": "4、宽基指数ETF：沪深300ETFhe 自由现金流ETF（偏防御），创业板ETF、科创100ETF、恒生科技ETF、纳斯达克ETF（偏进攻）、证券ETF（可攻可守）",
+          "runs": [
+            {
+              "text": "4、宽基指数ETF：沪深300ETFhe 自由现金流ETF（偏防御），创业板ETF、科创100ETF、恒生科技ETF、纳斯达克ETF（偏进攻）、证券ETF（可攻可守）",
+              "underline": true,
+              "color": "#ff0000"
+            }
+          ],
+          "level": 3,
+          "id": "content-31"
+        },
+        {
+          "type": "heading",
+          "text": "具体怎么买卖，根据自己的交易策略去执行即可，",
+          "runs": [
+            {
+              "text": "具体怎么买卖，根据自己的交易策略去执行即可，",
+              "strong": true
+            }
+          ],
+          "level": 3,
+          "id": "content-32"
+        },
+        {
+          "type": "heading",
+          "text": "比如：宽基类的，跌1%加1W，跌2%加2W，涨1%减1W，涨2%减2W即可。遵循大跌大买、大涨大卖即可。",
+          "runs": [
+            {
+              "text": "比如：宽基类的，跌1%加1W，跌2%加2W，涨1%减1W，涨2%减2W即可。遵循大跌大买、大涨大卖即可。",
+              "strong": true
+            }
+          ],
+          "level": 3,
+          "id": "content-33"
+        },
+        {
+          "type": "heading",
+          "text": "当然，后续等待年报和一季报完全披露，就可以制定二季度机构抱团自选池，主要看行业逻辑和业绩成长为主。",
+          "runs": [
+            {
+              "text": "当然，后续等待年报和一季报完全披露，就可以制定二季度机构抱团自选池，主要看行业逻辑和业绩成长为主。",
+              "strong": true,
+              "color": "#e60000"
+            }
+          ],
+          "level": 3,
+          "id": "content-34"
+        }
+      ]
+    }
+  ],
+  "sourceUrl": "https://appiyyelntm5315.h5.xiaoeknow.com/p/course/text/i_67e243eae4b0694ca0849570?community_id=c_671f26b07b233_P0ciJkLo1230&product_id=course_2o3TxYfx73ioua9ESafFbkhXx7R",
+  "sourceType": "图文"
+}

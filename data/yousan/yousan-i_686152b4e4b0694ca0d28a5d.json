@@ -1,0 +1,191 @@
+{
+  "sections": [
+    {
+      "id": "original",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "第一类：职业交易者",
+          "level": 2,
+          "id": "content-1"
+        },
+        {
+          "type": "heading",
+          "text": "靠交易吃饭的人，有自己的交易公司，有属于职业交易的圈子，身边的人和事都是围绕着职业交易来的，讨论的也都是有价值的内容。",
+          "level": 2,
+          "id": "content-2"
+        },
+        {
+          "type": "heading",
+          "text": "第二类：业务爱好者",
+          "level": 2,
+          "id": "content-3"
+        },
+        {
+          "type": "heading",
+          "text": "时间自由者、财富自由者，不靠股市挣钱，有一笔闲钱放在股市当中，占总资产10%不到，对自己的生活、财产等不产生任何影响，仅作为财富增值的附加渠道。",
+          "level": 2,
+          "id": "content-4"
+        },
+        {
+          "type": "heading",
+          "text": "第三类：完善交易者",
+          "level": 2,
+          "id": "content-5"
+        },
+        {
+          "type": "heading",
+          "text": "老股民居多，有一定的技术分析能力，闲钱或者模拟盘，不断完善自己的交易模式，追求成为职业交易者，在有自己的闲暇时间之余，多花时间在股票市场。",
+          "level": 2,
+          "id": "content-6"
+        },
+        {
+          "type": "heading",
+          "text": "第四类：豪赌者",
+          "level": 2,
+          "id": "content-7"
+        },
+        {
+          "type": "heading",
+          "text": "占到了A股的大多数人，听说A股能挣钱，牛市来了，要整一波大的，抵押贷款、两融、配资等等压进来，这些人刚开始吃到了甜头，然后加大本金进来豪赌，借贷炒股。",
+          "level": 3,
+          "id": "content-8"
+        },
+        {
+          "type": "heading",
+          "text": "几万块钱起步，能做到几个亿的柚子（简单的认为是白手起家），实际上是东山再起，都是大亏、爆亏、再找到自己的模式、敏感的人",
+          "runs": [
+            {
+              "text": "几万块钱起步，能做到几个亿的柚子",
+              "strong": true,
+              "color": "#e60000"
+            },
+            {
+              "text": "（简单的认为是白手起家），实际上是东山再起，都是大亏、爆亏、再找到自己的模式、敏感的人",
+              "strong": true
+            }
+          ],
+          "level": 3,
+          "id": "content-9"
+        },
+        {
+          "type": "heading",
+          "text": "有大神带你实盘、带你赚钱、（期望天上掉馅饼、继续赚钱、不劳而获）",
+          "runs": [
+            {
+              "text": "有大神带你实盘、带你赚钱、",
+              "strong": true,
+              "color": "#e60000"
+            },
+            {
+              "text": "（期望天上掉馅饼、继续赚钱、不劳而获）",
+              "strong": true
+            }
+          ],
+          "level": 3,
+          "id": "content-10"
+        },
+        {
+          "type": "heading",
+          "text": "产业链（先换取你的信任、再找任何方法收割你、理财下载各种）、正规机构除外，不推荐个股，种子做投资者教育",
+          "runs": [
+            {
+              "text": "产业链",
+              "strong": true,
+              "color": "#e60000"
+            },
+            {
+              "text": "（先换取你的信任、再找任何方法收割你、理财下载各种）、正规机构除外，不推荐个股，种子做投资者教育",
+              "strong": true
+            }
+          ],
+          "level": 3,
+          "id": "content-11"
+        },
+        {
+          "type": "heading",
+          "text": "模拟盘赚钱、实盘就爆亏（运气、遇到好行情、），盈利模式是靠年化来统计的",
+          "runs": [
+            {
+              "text": "模拟盘赚钱、实盘就爆亏",
+              "strong": true,
+              "color": "#e60000"
+            },
+            {
+              "text": "（运气、遇到好行情、），盈利模式是靠年化来统计的",
+              "strong": true
+            }
+          ],
+          "level": 3,
+          "id": "content-12"
+        },
+        {
+          "type": "heading",
+          "text": "涨停了，可惜买少了（侥幸心态、买和卖、没有买少或者买多）",
+          "runs": [
+            {
+              "text": "涨停了，可惜买少了",
+              "strong": true,
+              "color": "#e60000"
+            },
+            {
+              "text": "（侥幸心态、买和卖、没有买少或者买多）",
+              "strong": true
+            }
+          ],
+          "level": 3,
+          "id": "content-13"
+        },
+        {
+          "type": "heading",
+          "text": "仓位总是梭哈、急需快速回本、幻想大行情来临，大赚一把收手，能力是否有提升，",
+          "runs": [
+            {
+              "text": "仓位总是梭哈",
+              "strong": true,
+              "color": "#e60000"
+            },
+            {
+              "text": "、急需快速回本、幻想大行情来临，大赚一把收手，能力是否有提升，",
+              "strong": true
+            }
+          ],
+          "level": 3,
+          "id": "content-14"
+        },
+        {
+          "type": "heading",
+          "text": "没有职业圈子，就想盲目辞职全职炒股、幻想着通过各种群聊就能提升能力，丝毫不考虑身边人的质量。",
+          "runs": [
+            {
+              "text": "没有职业圈子，就想盲目辞职全职炒股、幻想着通过各种群聊就能提升能力，丝毫不考虑身边人的质量。",
+              "strong": true,
+              "color": "#e60000"
+            }
+          ],
+          "level": 3,
+          "id": "content-15"
+        },
+        {
+          "type": "heading",
+          "text": "帮忙看看票，有没有好的推荐，回本就不玩了，自己对于自己买的个股没有任何了解，盲目开仓。",
+          "runs": [
+            {
+              "text": "帮忙看看票",
+              "strong": true,
+              "color": "#e60000"
+            },
+            {
+              "text": "，有没有好的推荐，回本就不玩了，自己对于自己买的个股没有任何了解，盲目开仓。",
+              "strong": true
+            }
+          ],
+          "level": 3,
+          "id": "content-16"
+        }
+      ]
+    }
+  ],
+  "sourceUrl": "https://appiyyelntm5315.h5.xiaoeknow.com/p/course/text/i_686152b4e4b0694ca0d28a5d?community_id=c_671f26b07b233_P0ciJkLo1230&product_id=course_2o3TxYfx73ioua9ESafFbkhXx7R",
+  "sourceType": "图文"
+}

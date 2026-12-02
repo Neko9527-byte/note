@@ -1,0 +1,41 @@
+{
+  "sections": [
+    {
+      "id": "original",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "问:户均市值有什么用？",
+          "level": 2,
+          "id": "content-1"
+        },
+        {
+          "type": "heading",
+          "text": "答:代表的是一个公司里边平均每户所占的流通股份的份额",
+          "level": 2,
+          "id": "content-2"
+        },
+        {
+          "type": "heading",
+          "text": "计算方式:",
+          "level": 2,
+          "id": "content-3"
+        },
+        {
+          "type": "heading",
+          "text": "户均市值=流通市值/股东人数/（1-前十大流通股东的占比）",
+          "level": 2,
+          "id": "content-4"
+        },
+        {
+          "type": "heading",
+          "text": "通过此公式能够大致计算出里边每一户所持有股票的多少，从而判断出是否有大资金重仓该公司，作为我们去判断机构抱团的一个参考标准:牛市＞15   熊市＞12",
+          "level": 2,
+          "id": "content-5"
+        }
+      ]
+    }
+  ],
+  "sourceUrl": "https://appiyyelntm5315.h5.xiaoeknow.com/p/course/text/i_67d827dae4b0694c5aab7cdf?community_id=c_671f26b07b233_P0ciJkLo1230&product_id=course_2o3TxYfx73ioua9ESafFbkhXx7R",
+  "sourceType": "图文"
+}

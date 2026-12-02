@@ -1,7 +1,7 @@
 import { createNotesStore } from './notes-store.js';
-import { buildChapter, element, makeChapterIndex, routeLink } from './course-reader.js';
-import { noteColor, openContainers, readSelection, resolveNote, updateMarks } from './annotations.js';
-import { createChapterStore } from './chapter-store.js';
+import { buildChapter, element, makeChapterIndex, routeLink } from './course-reader.js?v=2';
+import { noteColor, openContainers, readSelection, resolveNote, updateMarks } from './annotations.js?v=2';
+import { createChapterStore } from './chapter-store.js?v=2';
 import { createChapterEditor } from './chapter-editor.js?v=2';
 
 const select = (id) => document.getElementById(id);
@@ -17,7 +17,7 @@ const searchDialog = select('search-dialog');
 const syncDialog = select('sync-dialog');
 const figureDialog = select('figure-dialog');
 const searchInput = select('search-query');
-const courseUrl = new URL('../data/course.json', import.meta.url);
+const courseUrl = new URL('../data/course.json?v=2', import.meta.url);
 const bookmarksKey = 'gator-course:last-chapter:v1';
 const store = createNotesStore();
 
@@ -740,7 +740,7 @@ async function init() {
       articlesById.set(chapter.id, chapter);
       searchIndex.set(chapter.id, makeChapterIndex(chapter, null));
     }
-    chapterDirectory = createChapterStore(course.chapters);
+    chapterDirectory = createChapterStore(course.chapters, { defaultGroup: course.defaultGroup });
     const chapterEditor = createChapterEditor({
       dialog: chapterEditorDialog,
       store: chapterDirectory,

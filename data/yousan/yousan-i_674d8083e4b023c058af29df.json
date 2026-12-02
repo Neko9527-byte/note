@@ -1,0 +1,83 @@
+{
+  "sections": [
+    {
+      "id": "original",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "1、见好就收",
+          "runs": [
+            {
+              "text": "1、见好就收",
+              "color": "#e60000"
+            }
+          ],
+          "level": 2,
+          "id": "content-1"
+        },
+        {
+          "type": "heading",
+          "text": "对于投机选手，追求的是绝对收益，（什么叫绝对收益，指的是投资的实际收益，不考虑与市场整体表现的比较），比如我投机每天追求的就是1%收益，至于大盘每天多少个点，和我们无关紧要。只要保住每天赚一定收益就可以。所以投机选手，几点个利润即可，或者浮亏就走，遇到市场情绪改善可以再格局一下也可。",
+          "level": 2,
+          "id": "content-2"
+        },
+        {
+          "type": "heading",
+          "text": "2、预期管理",
+          "runs": [
+            {
+              "text": "2、预期管理",
+              "color": "#e60000"
+            }
+          ],
+          "level": 2,
+          "id": "content-3"
+        },
+        {
+          "type": "heading",
+          "text": "预期管理指的是对于市场或者个股接下来的走势要有一定的预期，分为符合预期、不及预期、超出预期等走势，不要涨了看涨，跌了看跌，符合预期就说明策略没问题，不符合预期就该进行策略执行就执行，止盈或者止损，切不可被盘面牵着鼻子走。",
+          "level": 2,
+          "id": "content-4"
+        },
+        {
+          "type": "heading",
+          "text": "3、格局信号",
+          "runs": [
+            {
+              "text": "3、格局信号",
+              "color": "#e60000"
+            }
+          ],
+          "level": 2,
+          "id": "content-5"
+        },
+        {
+          "type": "heading",
+          "text": "对于一般个股来说，当天价格创了新高，有资金主动做多，部分个股技术面和市场有一定的共振，即便是没有走出来预期之内的表现，要考虑是否满足格局的条件等等。",
+          "level": 2,
+          "id": "content-6"
+        },
+        {
+          "type": "heading",
+          "text": "4、严格执行",
+          "runs": [
+            {
+              "text": "4、严格执行",
+              "color": "#e60000"
+            }
+          ],
+          "level": 2,
+          "id": "content-7"
+        },
+        {
+          "type": "heading",
+          "text": "到了自己既定的止盈或者止损点，就需要严格去执行，即便是卖飞了也是策略之内的交易，格局时间保持在3天之内，不给糖就走，不要心存幻想。",
+          "level": 2,
+          "id": "content-8"
+        }
+      ]
+    }
+  ],
+  "sourceUrl": "https://appiyyelntm5315.h5.xiaoeknow.com/p/course/text/i_674d8083e4b023c058af29df?community_id=c_671f26b07b233_P0ciJkLo1230&product_id=course_2o3TxYfx73ioua9ESafFbkhXx7R",
+  "sourceType": "图文"
+}
