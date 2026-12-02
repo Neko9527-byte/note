@@ -1,10 +1,14 @@
 import { createNotesStore } from './notes-store.js';
 import { buildChapter, element, makeChapterIndex, routeLink } from './course-reader.js';
 import { noteColor, openContainers, readSelection, resolveNote, updateMarks } from './annotations.js';
+import { createChapterStore } from './chapter-store.js';
+import { createChapterEditor } from './chapter-editor.js';
 
 const select = (id) => document.getElementById(id);
 const article = select('article');
 const chapterList = select('chapter-list');
+const editChapters = select('open-chapter-editor');
+const chapterEditorDialog = select('chapter-editor');
 const pagination = select('chapter-pagination');
 const noteList = select('note-list');
 const selectionMenu = select('selection-menu');
@@ -18,6 +22,9 @@ const bookmarksKey = 'gator-course:last-chapter:v1';
 const store = createNotesStore();
 
 let course;
+let chapterDirectory;
+let directoryOrder = [];
+let directoryPositions = new Map();
 let currentChapter;
 let chapterView;
 let markSignature = new Map();
@@ -86,32 +93,59 @@ function renderError(message, retry) {
   article.setAttribute('aria-busy', 'false');
 }
 
-function renderChapterList() {
-  select('chapter-total').textContent = '共 ' + course.chapters.length + ' 篇';
-  const links = course.chapters.map((chapter) => {
-    const link = element('a', 'chapter-link', chapter.title);
-    link.href = routeLink(chapter.id);
-    link.dataset.chapter = chapter.id;
-    return link;
+function directoryItems(nodes, openGroups) {
+  return nodes.map((node) => {
+    if (node.type === 'article') {
+      const link = element('a', 'chapter-link', node.title);
+      link.href = routeLink(node.id);
+      link.dataset.chapter = node.id;
+      return link;
+    }
+    const group = element('details', 'directory-group');
+    group.dataset.directoryGroup = node.id;
+    group.open = openGroups.has(node.id);
+    const title = element('summary', 'directory-title', node.title);
+    const children = element('div', 'directory-children');
+    if (node.children.length) children.append(...directoryItems(node.children, openGroups));
+    else children.append(element('p', 'directory-empty', '暂无内容'));
+    group.append(title, children);
+    return group;
   });
-  chapterList.replaceChildren(...links);
 }
 
-function updateCurrentChapter(id) {
-  for (const link of chapterList.children) {
-    if (link.dataset.chapter === id) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
+function renderChapterList() {
+  const openGroups = new Set(
+    [...chapterList.querySelectorAll('details[open]')].map((group) => group.dataset.directoryGroup),
+  );
+  directoryOrder = chapterDirectory.getOrder();
+  directoryPositions = new Map(directoryOrder.map((id, index) => [id, index]));
+  select('chapter-total').textContent = '共 ' + directoryOrder.length + ' 篇';
+  chapterList.replaceChildren(...directoryItems(chapterDirectory.getTree(), openGroups));
+  if (currentChapter) {
+    updateCurrentChapter(currentChapter.id);
+    if (chapterView) renderPagination(currentChapter.id);
   }
 }
 
-function renderPagination(index) {
+function updateCurrentChapter(id) {
+  chapterList.querySelector('[aria-current="page"]')?.removeAttribute('aria-current');
+  for (const link of chapterList.querySelectorAll('[data-chapter]')) {
+    if (link.dataset.chapter !== id) continue;
+    link.setAttribute('aria-current', 'page');
+    openContainers(link);
+    break;
+  }
+}
+
+function renderPagination(id) {
+  const index = directoryPositions.get(id);
   const items = [
     { position: index - 1, direction: 'prev', label: '上一篇' },
     { position: index + 1, direction: 'next', label: '下一篇' },
   ];
   const links = [];
   for (const item of items) {
-    const chapter = course.chapters[item.position];
+    const chapter = articlesById.get(directoryOrder[item.position]);
     if (!chapter) continue;
     const link = element('a');
     link.href = routeLink(chapter.id);
@@ -154,12 +188,11 @@ function jumpToTarget(sectionId, anchorId) {
 }
 
 async function openRoute(route, { focus = false, reset = false } = {}) {
-  if (!course?.chapters.length) return null;
+  if (!directoryOrder.length) return null;
   const id = route.chapterId || lastChapter();
-  const selectedIndex = course.chapters.findIndex((chapter) => chapter.id === id);
-  const index = Math.max(0, selectedIndex);
-  const chapter = course.chapters[index];
-  if (route.chapterId && selectedIndex === -1) {
+  const selectedChapter = articlesById.get(id);
+  const chapter = selectedChapter || articlesById.get(directoryOrder[0]);
+  if (route.chapterId && !selectedChapter) {
     history.replaceState(null, '', routeLink(chapter.id));
   }
   const version = ++routeVersion;
@@ -182,7 +215,7 @@ async function openRoute(route, { focus = false, reset = false } = {}) {
       chapterView = buildChapter(chapter, detail);
       article.replaceChildren(chapterView.content);
       article.setAttribute('aria-busy', 'false');
-      renderPagination(index);
+      renderPagination(chapter.id);
       renderNotes(true);
     } catch (error) {
       if (version !== routeVersion) return null;
@@ -437,7 +470,8 @@ function renderSearch() {
   }
   const matches = [...searchIndex.values()].flat()
     .filter((entry) => entry.haystack.includes(query))
-    .sort((a, b) => Number(b.anchorId === '@chapter-title') - Number(a.anchorId === '@chapter-title'));
+    .sort((a, b) => Number(b.anchorId === '@chapter-title') - Number(a.anchorId === '@chapter-title')
+      || directoryPositions.get(a.chapter.id) - directoryPositions.get(b.chapter.id));
   const display = matches.slice(0, 35);
   const remain = course.chapters.length - indexedChapters.size;
   const counts = display.length < matches.length ? '显示前 ' + display.length + ' 条，共 ' + matches.length + ' 处匹配' : matches.length + ' 处匹配';
@@ -596,6 +630,10 @@ select('note-filters').addEventListener('click', (event) => {
   renderNotes();
 });
 select('toggle-chapters').addEventListener('click', (event) => openDrawer('chapter-pane', event.currentTarget));
+chapterEditorDialog.addEventListener('close', () => {
+  if (getComputedStyle(editChapters).visibility === 'visible') editChapters.focus();
+  else select('toggle-chapters').focus();
+});
 select('toggle-notes').addEventListener('click', (event) => openDrawer('notes-pane', event.currentTarget));
 select('drawer-backdrop').addEventListener('click', () => closeDrawer());
 document.querySelectorAll('[data-close-drawer]').forEach((button) => {
@@ -623,7 +661,8 @@ document.addEventListener('keydown', (event) => {
     return;
   }
   if (event.key === 'Tab' && panel && !document.querySelector('dialog[open]')) {
-    const focusable = [...panel.querySelectorAll('button, a[href]')].filter((node) => node.getClientRects().length);
+    const focusable = [...panel.querySelectorAll('button:not(:disabled), a[href], summary')]
+      .filter((node) => node.getClientRects().length);
     const edge = event.shiftKey ? focusable[0] : focusable[focusable.length - 1];
     if (edge && document.activeElement === edge) {
       event.preventDefault();
@@ -701,7 +740,15 @@ async function init() {
       articlesById.set(chapter.id, chapter);
       searchIndex.set(chapter.id, makeChapterIndex(chapter, null));
     }
+    chapterDirectory = createChapterStore(course.chapters);
+    const chapterEditor = createChapterEditor({
+      dialog: chapterEditorDialog,
+      store: chapterDirectory,
+    });
     renderChapterList();
+    chapterDirectory.subscribe(renderChapterList);
+    editChapters.onclick = chapterEditor.open;
+    editChapters.disabled = false;
     const sourceNote = select('course-source-note');
     sourceNote.textContent = course.sourceNote || '';
     sourceNote.hidden = !course.sourceNote;
