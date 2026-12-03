@@ -1,4 +1,4 @@
-import { syncConfig } from '../sync-config.js';
+import { syncConfig } from '../sync-config.js?v=2';
 
 const storagePrefix = 'gator.study.notes.v1:';
 const supabaseScript = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js';

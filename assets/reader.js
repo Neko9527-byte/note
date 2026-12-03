@@ -1,4 +1,4 @@
-import { createNotesStore } from './notes-store.js?v=2';
+import { createNotesStore } from './notes-store.js?v=3';
 import { buildChapter, element, makeChapterIndex, routeLink } from './course-reader.js?v=2';
 import { noteColor, openContainers, readSelection, resolveNote, updateMarks } from './annotations.js?v=2';
 import { createChapterStore } from './chapter-store.js?v=2';
