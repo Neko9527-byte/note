@@ -24,17 +24,26 @@ python -m http.server 4875 --bind 127.0.0.1
 
 站点无需构建。在仓库的 Settings → Pages，将 Source 设为 Deploy from a branch，选择 main 及 /(root)。仓库根目录中的 .nojekyll 让 Pages 直接发布静态文件。更新 main 即可重新发布。
 
-目标地址为 [鳄鱼派股市学习站](https://neko9527-byte.github.io/eyunote/)。章节和资源均使用相对路径，可从仓库子路径加载。[GitHub Pages 发布源说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
+目标地址为 [鳄鱼派股市学习站](https://neko9527-byte.github.io/note/)。章节和资源均使用相对路径，可从仓库子路径加载。[GitHub Pages 发布源说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
 
-## 启用 Supabase 同步
+## 启用个人笔记同步
 
-1. 创建 Supabase 免费项目，在 SQL Editor 执行 `supabase/schema.sql`。笔记表的行级访问控制按登录用户隔离。
-2. 在 Authentication 启用 Email 与 Password。将 Site URL 和允许的回跳地址设为最终站点地址，例如 `https://neko9527-byte.github.io/eyunote/`。
-3. 将 Project URL 与 publishable key 填入 `sync-config.js`，旧项目的 anon key 也可用。保密用的 secret key 与 service_role key 要留在服务端。
-4. 提交更新后，在两台设备上用同一邮箱注册或登录。在当前浏览器首次登录后，已有的本机笔记会合并到该账户。断网时可继续记录，恢复连接后会补同步。
-5. 如果启用了邮件确认，Supabase 默认发信服务只支持项目团队的邮箱。面向其他读者开放注册时，需要配置自己的 SMTP 服务。
+1. 在 Supabase 项目中打开 SQL Editor 并执行 `supabase/schema.sql`。建立所有者之前，笔记同步权限默认关闭。
+2. 在 Authentication 保留邮箱加密码登录，关闭公开注册和匿名登录。打开 Authentication → Users，由项目管理员创建一个已确认邮箱的个人账号。在后台设置此账号的密码。
+3. 复制该个人账号在 Authentication → Users 中的 User UID。在 Supabase 私有 SQL Editor 执行以下语句，将占位内容换成复制的 User UID。
 
-[Supabase 回跳地址](https://supabase.com/docs/guides/auth/redirect-urls) · [Supabase 发信配置](https://supabase.com/docs/guides/auth/auth-smtp)
+   ```sql
+   insert into gator_private.note_owner (user_id)
+   values ('<个人账号的 User UID>'::uuid);
+   ```
+
+4. 将 Project URL 与 publishable key 填入 `sync-config.js` 并发布。此文件由公开网页加载，只填写可以公开的配置值。
+5. 在手机和电脑的学习站通过「登录笔记」进入同一个个人账号。已登录时可划线和写笔记，恢复联网后会补同步。访客可以阅读文章。
+6. 旧笔记仍保存在原来的浏览器和网址。要导入，在原浏览器打开原网址并登录，再通过「导入本机记录」确认。如果笔记来自本机预览，请在该浏览器打开原来的本机预览地址并导入。
+
+配置留空时，划线和笔记仅保存在当前浏览器。
+
+[Supabase 登录设置](https://supabase.com/docs/guides/auth/general-configuration) · [公开密钥说明](https://supabase.com/docs/guides/getting-started/api-keys)
 
 ## 内容维护
 

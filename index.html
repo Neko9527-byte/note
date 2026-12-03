@@ -9,7 +9,7 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/reader.css?v=3">
   <link rel="stylesheet" href="./assets/chapter-editor.css?v=2">
-  <script type="module" src="./assets/reader.js?v=5"></script>
+  <script type="module" src="./assets/reader.js?v=6"></script>
 </head>
 <body>
   <a class="skip" href="#article">跳到正文</a>
@@ -58,13 +58,11 @@
         <div><h2>划线与笔记</h2><p id="notes-count" aria-live="polite"></p></div>
         <button class="icon-button drawer-close" type="button" data-close-drawer aria-label="关闭划线与笔记">×</button>
       </div>
-      <div id="note-filters" class="note-filters" role="group" aria-label="笔记范围">
+      <div id="note-filters" class="note-filters" role="group" aria-label="笔记范围" hidden>
         <button type="button" data-scope="chapter" aria-pressed="true">本文</button>
         <button type="button" data-scope="all" aria-pressed="false">全部</button>
       </div>
-      <div id="note-list" class="note-list">
-        <p class="empty-notes">选中正文中的文字，即可划线或写笔记。</p>
-      </div>
+      <div id="note-list" class="note-list"></div>
     </aside>
   </div>
 
@@ -131,12 +129,18 @@
       <input id="auth-password" name="password" type="password" autocomplete="current-password" required>
       <div class="modal-actions">
         <button type="submit" class="primary-button">登录</button>
-        <button id="sign-up" type="submit" class="secondary-button">注册</button>
       </div>
     </form>
     <div id="sync-account" class="modal-actions" hidden>
       <button id="sign-out" type="button" class="secondary-button">退出登录</button>
       <button id="sync-now" type="button" class="primary-button">立即同步</button>
+    </div>
+    <div id="local-import" hidden>
+      <p id="local-import-description" class="dialog-meta" aria-live="polite"></p>
+      <div class="modal-actions">
+        <button id="cancel-local-import" type="button" class="secondary-button" hidden>取消导入</button>
+        <button id="import-local-notes" type="button" class="secondary-button">导入本机记录</button>
+      </div>
     </div>
     <p id="sync-state-error" class="dialog-meta sync-state-error" role="status"></p>
     <p id="auth-feedback" class="dialog-meta" role="status"></p>

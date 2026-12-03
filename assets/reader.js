@@ -1,4 +1,4 @@
-import { createNotesStore } from './notes-store.js';
+import { createNotesStore } from './notes-store.js?v=2';
 import { buildChapter, element, makeChapterIndex, routeLink } from './course-reader.js?v=2';
 import { noteColor, openContainers, readSelection, resolveNote, updateMarks } from './annotations.js?v=2';
 import { createChapterStore } from './chapter-store.js?v=2';
@@ -41,6 +41,8 @@ let searchTimer;
 let searchLoad;
 let searchFailures = 0;
 let authBusy = false;
+let importArmed = false;
+let noteAccount;
 let editorDeleteArmed = false;
 const chapterLoads = new Map();
 const searchIndex = new Map();
@@ -236,21 +238,37 @@ function go(chapterId, sectionId, anchorId, options) {
   return openRoute({ chapterId, sectionId, anchorId }, options);
 }
 
-function renderNotes(force = false) {
-  const notes = store.list();
+function renderNotes(force = false, state = store.getState()) {
+  const canAnnotate = state.canAnnotate;
+  const notes = canAnnotate ? store.list() : [];
   const highlights = currentChapter ? notes.filter((note) => note.chapterId === currentChapter.id) : [];
   const list = noteScope === 'chapter' ? highlights : notes;
-  const fingerprint = JSON.stringify([currentChapter?.id, noteScope, notes]);
+  const fingerprint = JSON.stringify([currentChapter?.id, noteScope, canAnnotate, state.status === 'loading', notes]);
   if (!force && fingerprint === noteFingerprint) return;
   noteFingerprint = fingerprint;
 
   if (chapterView) markSignature = updateMarks(chapterView.units, highlights, markSignature);
-  const written = list.filter((note) => note.note).length;
-  select('notes-count').textContent = list.length ? list.length + ' 条划线 · ' + written + ' 条笔记' : '暂无记录';
   const count = select('mobile-note-count');
   count.hidden = !notes.length;
-  count.textContent = notes.length;
-  for (const button of select('note-filters').querySelectorAll('button')) {
+  count.textContent = notes.length || '';
+  const filters = select('note-filters');
+  filters.hidden = !canAnnotate;
+  if (!canAnnotate) {
+    const loading = state.status === 'loading';
+    select('notes-count').textContent = '';
+    const message = loading ? '正在检查登录状态…' : '登录私人笔记账号后，可在各设备查看划线和笔记。';
+    noteList.replaceChildren(element('p', 'empty-notes', message));
+    if (!loading) {
+      const login = element('button', 'secondary-button', '打开笔记登录');
+      login.type = 'button';
+      login.addEventListener('click', openSync);
+      noteList.append(login);
+    }
+    return;
+  }
+  const written = list.filter((note) => note.note).length;
+  select('notes-count').textContent = list.length ? list.length + ' 条划线 · ' + written + ' 条笔记' : '暂无记录';
+  for (const button of filters.querySelectorAll('button')) {
     button.setAttribute('aria-pressed', String(button.dataset.scope === noteScope));
   }
 
@@ -289,10 +307,12 @@ function renderNotes(force = false) {
 }
 
 async function goToNote(note) {
-  if (!articlesById.has(note.chapterId)) return;
+  const state = store.getState();
+  if (!state.canAnnotate || !articlesById.has(note.chapterId)) return;
   closeDrawer(false);
   const chapter = await go(note.chapterId, note.sectionId, note.start?.blockId);
-  if (!chapter || !chapterView || chapter.id !== note.chapterId) return;
+  const latest = store.getState();
+  if (!latest.canAnnotate || latest.user?.id !== state.user?.id || !chapter || !chapterView || chapter.id !== note.chapterId) return;
   const mark = [...article.querySelectorAll('.reading-mark')].find((node) => node.dataset.noteId === note.id);
   if (mark) {
     openContainers(mark);
@@ -308,7 +328,7 @@ async function goToNote(note) {
 }
 
 function getSelectedText() {
-  if (!currentChapter || !chapterView) return null;
+  if (!store.getState().canAnnotate || !currentChapter || !chapterView) return null;
   const result = readSelection(window.getSelection(), chapterView.units, article, currentChapter.id);
   if (result) result.anchor.chapterTitle = currentChapter.title;
   return result;
@@ -345,13 +365,22 @@ function updateSelectionSoon() {
 }
 
 function takeSelection() {
-  const anchor = activeSelection;
+  const anchor = store.getState().canAnnotate ? activeSelection : null;
   window.getSelection()?.removeAllRanges();
   resetSelection();
   return anchor;
 }
 
+function clearNoteEditor() {
+  editedNote = undefined;
+  editorDeleteArmed = false;
+  select('note-quote').textContent = '';
+  select('note-text').value = '';
+  select('note-feedback').textContent = '';
+}
+
 function openEditor(note) {
+  if (!store.getState().canAnnotate) return;
   editedNote = note;
   editorDeleteArmed = false;
   select('note-title').textContent = note.id ? '编辑划线与笔记' : '写笔记';
@@ -520,22 +549,37 @@ const syncLabels = {
 };
 
 function renderSync(state) {
-  select('open-sync').dataset.status = state.status;
-  select('sync-status').textContent = state.status === 'error' && !state.configured
-    ? '保存受限' : syncLabels[state.status] || '仅本机';
+  const { configured, canAnnotate, user, status, localNotes } = state;
+  select('open-sync').dataset.status = status;
+  const guest = configured && !canAnnotate;
+  if (guest) select('sync-status').textContent = status === 'loading' ? '连接中' : '登录笔记';
+  else select('sync-status').textContent = status === 'error' && !configured ? '保存受限' : syncLabels[status] || '仅本机';
+
   const form = select('auth-form');
   const account = select('sync-account');
-  form.hidden = !state.configured || !!state.user;
-  account.hidden = !state.user;
+  form.hidden = !configured || !!user;
+  account.hidden = !user;
   const description = select('sync-description');
-  if (!state.configured) description.textContent = '划线和笔记保存在当前浏览器。部署方配置云同步后，可以用同一邮箱在手机和电脑上同步。';
-  else if (!state.user) description.textContent = '使用同一邮箱登录各设备即可同步。登录前在当前浏览器保存的记录会转入登录账号。';
-  else description.textContent = state.user.email + ' · ' + (syncLabels[state.status] || '笔记同步')
-    + (state.status === 'offline' ? '。重新联网后会自动同步。' : '。');
+  if (!configured) description.textContent = '划线和笔记保存在当前浏览器。';
+  else if (!user) description.textContent = '使用你的私人笔记账号登录，可同步各设备的划线和笔记。';
+  else if (!canAnnotate) description.textContent = '此账号无法访问私人笔记。请退出后用你的笔记账号登录。';
+  else description.textContent = user.email + ' · ' + (syncLabels[status] || '笔记同步')
+    + (status === 'offline' ? '。重新联网后会自动同步。' : '。');
+
+  const showImport = configured && canAnnotate && !!user && localNotes > 0;
+  if (!showImport) importArmed = false;
+  select('local-import').hidden = !showImport;
+  select('local-import-description').textContent = !showImport ? '' : importArmed
+    ? '将这 ' + localNotes + ' 条记录导入当前账号并同步到你的其他设备？'
+    : '此浏览器有 ' + localNotes + ' 条旧划线和笔记可导入。';
+  select('cancel-local-import').hidden = !importArmed;
+  select('import-local-notes').textContent = importArmed ? '确认导入' : '导入本机记录';
   select('sync-state-error').textContent = state.error || '';
-  for (const button of [...form.querySelectorAll('button'), ...account.querySelectorAll('button')]) {
-    button.disabled = authBusy || (state.status === 'loading' && !state.user);
+  for (const button of [...form.querySelectorAll('button'), ...account.querySelectorAll('button'),
+    ...select('local-import').querySelectorAll('button')]) {
+    button.disabled = authBusy || (status === 'loading' && !user);
   }
+  select('sync-now').disabled ||= !canAnnotate;
 }
 
 async function handleAuth(action, success) {
@@ -594,9 +638,12 @@ select('figure-zoom').addEventListener('click', (event) => {
 });
 figureDialog.addEventListener('close', () => select('figure-large').removeAttribute('src'));
 
+noteDialog.addEventListener('close', () => {
+  if (!noteDialog.open) clearNoteEditor();
+});
 select('note-form').addEventListener('submit', (event) => {
   event.preventDefault();
-  if (!editedNote) return;
+  if (!editedNote || !store.getState().canAnnotate) return;
   const note = select('note-text').value.trim();
   const color = new FormData(event.currentTarget).get('color');
   try {
@@ -608,7 +655,7 @@ select('note-form').addEventListener('submit', (event) => {
   }
 });
 select('delete-note').addEventListener('click', () => {
-  if (!editedNote?.id) return;
+  if (!editedNote?.id || !store.getState().canAnnotate) return;
   if (!editorDeleteArmed) {
     editorDeleteArmed = true;
     select('delete-note').textContent = '确认删除';
@@ -692,25 +739,45 @@ searchInput.addEventListener('input', () => {
   }, 115);
 });
 
-select('open-sync').addEventListener('click', () => {
+function openSync() {
+  closeDrawer();
   select('auth-feedback').textContent = '';
   renderSync(store.getState());
   if (!syncDialog.open) syncDialog.showModal();
+}
+
+select('open-sync').addEventListener('click', openSync);
+syncDialog.addEventListener('close', () => {
+  if (syncDialog.open) return;
+  importArmed = false;
+  select('auth-password').value = '';
 });
 select('auth-form').addEventListener('submit', (event) => {
   event.preventDefault();
   const fields = new FormData(event.currentTarget);
   const email = String(fields.get('email')).trim();
   const password = String(fields.get('password'));
-  const signUp = event.submitter?.id === 'sign-up';
-  if (signUp && password.length < 6) {
-    select('auth-feedback').textContent = '密码至少需要 6 个字符。';
+  void handleAuth(() => store.signIn(email, password), () => {
+    select('auth-password').value = '';
+    return '已登录。';
+  });
+});
+select('import-local-notes').addEventListener('click', () => {
+  const state = store.getState();
+  if (!state.user || !state.canAnnotate || !state.localNotes) return;
+  if (!importArmed) {
+    importArmed = true;
+    renderSync(state);
     return;
   }
-  void handleAuth(
-    () => signUp ? store.signUp(email, password) : store.signIn(email, password),
-    (result) => signUp && result?.confirmationRequired ? '请查收确认邮件，验证邮箱后再登录。' : '已登录。',
-  );
+  importArmed = false;
+  void handleAuth(() => store.importLocal(), (count) => count
+    ? '已导入 ' + count + ' 条记录。' : '暂无可导入的记录。');
+});
+select('cancel-local-import').addEventListener('click', () => {
+  importArmed = false;
+  renderSync(store.getState());
+  select('import-local-notes').focus();
 });
 select('sign-out').addEventListener('click', () => {
   void handleAuth(() => store.signOut(), () => {
@@ -725,11 +792,20 @@ select('sync-now').addEventListener('click', () => {
   });
 });
 
-store.subscribe((state) => {
+function renderNoteState(state) {
+  if (!state.canAnnotate || noteAccount !== state.user?.id) {
+    resetSelection();
+    if (noteDialog.open) noteDialog.close();
+    clearNoteEditor();
+  }
+  if (noteAccount !== state.user?.id) importArmed = false;
+  noteAccount = state.user?.id;
   renderSync(state);
-  renderNotes();
-});
-renderSync(store.getState());
+  renderNotes(false, state);
+}
+
+store.subscribe(renderNoteState);
+renderNoteState(store.getState());
 
 async function init() {
   try {

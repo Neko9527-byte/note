@@ -69,20 +69,24 @@ function userMessage(error) {
   switch (error.code) {
     case 'invalid_credentials': return '邮箱或密码有误。';
     case 'email_not_confirmed': return '请先通过邮箱里的链接确认账号。';
-    case 'user_already_exists': return '这个邮箱已注册，请登录。';
-    case 'weak_password': return '密码强度不足，请换一个更长的密码。';
     case 'over_email_send_rate_limit':
     case 'over_request_rate_limit': return '请求过于频繁，请稍后重试。';
-    case 'email_address_not_authorized': return '同步服务暂时无法给此邮箱发送确认信。';
-    case 'signup_disabled': return '同步服务暂未开放注册。';
     default: return '连接同步服务失败，请稍后重试。';
   }
+}
+
+function equalNote(left, right) {
+  if (left === right) return true;
+  if (!left || !right || typeof left !== 'object' || typeof right !== 'object') return false;
+  if (Array.isArray(left) !== Array.isArray(right)) return false;
+  const keys = Object.keys(left);
+  return keys.length === Object.keys(right).length
+    && keys.every(key => Object.hasOwn(right, key) && equalNote(left[key], right[key]));
 }
 
 export function createNotesStore() {
   const project = getProject();
   const projectKey = project ? encodeURIComponent(project.url) : '';
-  const accountHintKey = `${storagePrefix}active:${projectKey}`;
   const localScope = `${storagePrefix}local:`;
   const listeners = new Set();
   const unpersisted = new Map();
@@ -119,9 +123,10 @@ export function createNotesStore() {
     return [...keys].filter(key => key?.startsWith(scope)).map(read).filter(Boolean);
   }
 
-  const hint = project && read(accountHintKey);
-  let user = uuidPattern.test(hint?.id) ? { id: hint.id, email: hint.email } : null;
+  let user = null;
   let authenticated = false;
+  let authEvent = 0;
+  let verification;
   let status = project ? 'loading' : 'local';
   let cloudError = null;
   let client;
@@ -130,12 +135,22 @@ export function createNotesStore() {
   let syncRequested = false;
 
   const accountScope = id => `${storagePrefix}account:${projectKey}:${id}:`;
-  const activeScope = () => user ? accountScope(user.id) : localScope;
+  const activeScope = () => user ? accountScope(user.id) : project ? null : localScope;
+  const localEntries = () => entries(localScope)
+    .filter(entry => !entry.deleted && uuidPattern.test(entry.id) && entry.note?.id === entry.id);
+
+  function writableScope() {
+    const scope = activeScope();
+    if (!scope) throw new Error('请先登录私人笔记账号。');
+    return scope;
+  }
 
   function getState() {
     const storageError = unpersisted.size ? '浏览器暂时无法保存部分批注。请保留此页面，并检查浏览器的存储设置。' : null;
     return {
       configured: Boolean(project),
+      canAnnotate: Boolean(activeScope()),
+      localNotes: user ? localEntries().length : 0,
       user,
       status: storageError ? 'error' : status,
       error: storageError || cloudError,
@@ -160,18 +175,20 @@ export function createNotesStore() {
   }
 
   function list(chapterId) {
-    return entries(activeScope())
+    const scope = activeScope();
+    if (!scope) return [];
+    return entries(scope)
       .filter(entry => !entry.deleted && (!chapterId || entry.note.chapterId === chapterId))
       .map(entry => entry.note)
       .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt));
   }
 
   function save(input) {
+    const scope = writableScope();
     if (!input?.chapterId || typeof input.chapterId !== 'string') throw new Error('缺少批注所属章节。');
     if (input.id && !uuidPattern.test(input.id)) throw new Error('批注编号不正确。');
 
     const id = input.id || newId();
-    const scope = activeScope();
     const previous = read(scope + id);
     if (previous?.deleted) throw new Error('这条批注已经删除。');
 
@@ -184,7 +201,7 @@ export function createNotesStore() {
   }
 
   function remove(id) {
-    const scope = activeScope();
+    const scope = writableScope();
     const previous = read(scope + id);
     if (!previous || previous.deleted) return;
 
@@ -194,25 +211,49 @@ export function createNotesStore() {
     if (user) void sync();
   }
 
-  function applySession(session) {
+  async function applySession(session) {
     const nextUser = session?.user ? { id: session.user.id, email: session.user.email } : null;
-    const changed = !authenticated || user?.id !== nextUser?.id;
-    authenticated = true;
-    user = nextUser;
-    if (!changed) return;
-
-    write(accountHintKey, user);
-    if (user) {
-      const scope = accountScope(user.id);
-      for (const entry of entries(localScope)) {
-        if (read(scope + entry.id) || write(scope + entry.id, entry)) write(localScope + entry.id, null);
+    if (!nextUser) {
+      const changed = !authenticated || user || verification;
+      verification = null;
+      authenticated = true;
+      user = null;
+      if (changed) {
+        status = 'local';
+        cloudError = null;
+        emit();
       }
+      return false;
     }
+    if (user?.id === nextUser.id) return true;
+    if (verification?.id === nextUser.id) return verification.task;
 
-    status = user ? (navigator.onLine ? 'syncing' : 'offline') : 'local';
-    cloudError = null;
-    emit();
-    if (user) void sync();
+    user = null;
+    authenticated = false;
+    const check = { id: nextUser.id };
+    verification = check;
+    check.task = Promise.resolve().then(async () => {
+      try {
+        const { data, error } = await client.rpc('gator_is_note_owner');
+        if (verification !== check) return false;
+        if (error) throw error;
+        authenticated = true;
+        user = data === true ? nextUser : null;
+        status = user ? 'syncing' : 'local';
+        cloudError = null;
+        emit();
+        return Boolean(user);
+      } catch {
+        if (verification !== check) return false;
+        const message = '暂时无法验证私人笔记权限，请稍后重试。';
+        setStatus(navigator.onLine ? 'error' : 'offline', message);
+        throw new Error(message);
+      } finally {
+        if (verification === check) verification = null;
+      }
+    });
+    setStatus('loading');
+    return check.task;
   }
 
   async function connect() {
@@ -227,12 +268,34 @@ export function createNotesStore() {
           auth: { storageKey: `gator-study-auth:${projectKey}`, flowType: 'implicit' },
         });
         client.auth.onAuthStateChange((event, session) => {
-          if (event !== 'INITIAL_SESSION') setTimeout(() => applySession(session), 0);
+          if (event === 'INITIAL_SESSION') return;
+          const seen = ++authEvent;
+          if (!session) {
+            void applySession(null);
+            return;
+          }
+          if (verification && verification.id !== session.user.id) verification = null;
+          if (user && user.id !== session.user.id) {
+            user = null;
+            authenticated = false;
+            setStatus('loading');
+          }
+          setTimeout(async () => {
+            if (seen !== authEvent) return;
+            try {
+              if (await applySession(session)) void sync();
+            } catch {
+              // applySession reports verification errors through the store state.
+            }
+          }, 0);
         });
       }
+      const seen = authEvent;
       const { data, error } = await client.auth.getSession();
-      if (error) throw new Error(userMessage(error));
-      applySession(data.session);
+      if (seen === authEvent) {
+        if (error) throw new Error(userMessage(error));
+        await applySession(data.session);
+      }
       return client;
     })().finally(() => {
       connecting = null;
@@ -245,23 +308,61 @@ export function createNotesStore() {
     const supabase = await connect();
     const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
     if (error) throw new Error(userMessage(error));
-    applySession(data.session);
-  }
-
-  async function signUp(email, password) {
-    const supabase = await connect();
-    const emailRedirectTo = new URL('../', import.meta.url).href;
-    const { data, error } = await supabase.auth.signUp({ email: email.trim(), password, options: { emailRedirectTo } });
-    if (error) throw new Error(userMessage(error));
-    if (data.session) applySession(data.session);
-    return { confirmationRequired: !data.session };
+    if (!await applySession(data.session)) throw new Error('这个账号未开通私人笔记。');
+    void sync();
   }
 
   async function signOut() {
     const supabase = await connect();
     const { error } = await supabase.auth.signOut({ scope: 'local' });
     if (error) throw new Error(userMessage(error));
-    applySession(null);
+    await applySession(null);
+  }
+
+  async function importLocal() {
+    if (!user) throw new Error('请先登录私人笔记账号。');
+    if (!navigator.onLine) throw new Error('请联网后再导入本机笔记。');
+    const userId = user.id;
+    const scope = accountScope(userId);
+    await sync();
+    if (user?.id !== userId || status !== 'synced') {
+      throw new Error('请先完成同步，再导入本机笔记。');
+    }
+
+    const candidates = [];
+    for (const entry of localEntries()) {
+      const key = scope + entry.id;
+      const existing = read(key);
+      if (existing) {
+        if (!existing.deleted && equalNote(existing.note, entry.note)) candidates.push(entry);
+      } else if (write(key, entry)) {
+        candidates.push(entry);
+      } else {
+        // Keep the original when the account copy cannot be saved on this device.
+        unpersisted.delete(key);
+      }
+    }
+    if (!candidates.length) return 0;
+
+    emit();
+    await sync();
+    if (user?.id !== userId || status !== 'synced') {
+      throw new Error('本机笔记仍在，请完成同步后重试导入。');
+    }
+
+    let imported = 0;
+    for (const entry of candidates) {
+      const localKey = localScope + entry.id;
+      const original = read(localKey);
+      const accountKey = scope + entry.id;
+      const synced = read(accountKey);
+      if (!original || original.mutation !== entry.mutation || synced?.deleted || synced?.mutation
+          || !synced?.version || unpersisted.has(accountKey) || !equalNote(synced.note, entry.note)) continue;
+      if (write(localKey, null)) imported += 1;
+      else unpersisted.set(localKey, original);
+    }
+    emit();
+    return imported;
   }
 
   function applyRemote(scope, row) {
@@ -341,6 +442,7 @@ export function createNotesStore() {
       if (user?.id === userId) setStatus('synced');
     } catch {
       if (user?.id !== initialId && initialId) return;
+      if (!user && cloudError) return;
       if (navigator.onLine) setStatus('error', '同步暂未完成。本机批注会在重新连接后继续同步。');
       else setStatus('offline');
     }
@@ -363,9 +465,11 @@ export function createNotesStore() {
   }
 
   window.addEventListener('storage', event => {
-    if (event.key && !event.key.startsWith(activeScope())) return;
+    const scope = activeScope();
+    if (!scope) return;
+    if (event.key && !event.key.startsWith(scope) && !(user && event.key.startsWith(localScope))) return;
     emit();
-    if (user && entries(activeScope()).some(entry => entry.mutation)) void sync();
+    if (user && entries(scope).some(entry => entry.mutation)) void sync();
   });
 
   if (project) {
@@ -382,5 +486,5 @@ export function createNotesStore() {
     void sync();
   }
 
-  return { getState, subscribe, list, save, remove, signIn, signUp, signOut, sync };
+  return { getState, subscribe, list, save, remove, signIn, signOut, sync, importLocal };
 }
