@@ -50,7 +50,7 @@ function externalUrl(value) {
   }
 }
 
-function externalLink(text, url, className) {
+function newTabLink(text, url, className) {
   const link = element('a', className, text);
   link.href = url.href;
   link.target = '_blank';
@@ -66,6 +66,15 @@ function imageUrl(value) {
     return url.origin === root.origin && url.pathname.startsWith(root.pathname) ? url : null;
   }
   return externalUrl(value);
+}
+
+function documentPdfUrl(value) {
+  const folder = './assets/documents/';
+  if (typeof value !== 'string' || !value.startsWith(folder) || /[%?#\\]/.test(value)) return null;
+  const root = new URL(folder, document.baseURI);
+  const url = new URL(value, document.baseURI);
+  if (url.origin !== root.origin || !url.pathname.startsWith(root.pathname)) return null;
+  return /\.pdf$/i.test(url.pathname) ? url : null;
 }
 
 function originalColor(value) {
@@ -108,7 +117,7 @@ function formatRange(value, text) {
         result.append(piece);
         continue;
       }
-      const inline = href ? externalLink(piece, href, run.className) : element('span', run.className, piece);
+      const inline = href ? newTabLink(piece, href, run.className) : element('span', run.className, piece);
       if (run.color) inline.style.color = run.color;
       if (background) inline.style.backgroundColor = background;
       result.append(inline);
@@ -266,13 +275,23 @@ export function buildChapter(chapter, detail) {
   const { units, attach } = unitsFor();
   const header = element('header', 'chapter-header');
   header.append(attach(element('h1'), '@chapter-title', '', chapter.title));
+  const { publishedDate } = chapter;
+  if (typeof publishedDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(publishedDate)) {
+    const date = element('time', '', publishedDate);
+    date.dateTime = publishedDate;
+    const label = element('span', 'chapter-published', '发布日期 ');
+    label.append(date);
+    header.append(label);
+  }
   const source = externalUrl(detail.sourceUrl || chapter.sourceUrl);
   const hasSource = source && (source.hostname === 'h5.xiaoeknow.com' || source.hostname.endsWith('.h5.xiaoeknow.com'));
   const sourceType = detail.sourceType || chapter.sourceType;
   if (hasSource) {
     const label = sourceType === '\u6587\u6863' ? '\u5728\u5c0f\u9e45\u901a\u6253\u5f00\u539f\u6587\u6863' : '\u67e5\u770b\u5c0f\u9e45\u901a\u539f\u6587';
-    header.append(externalLink(label, source, 'chapter-source-link'));
+    header.append(newTabLink(label, source, 'chapter-source-link'));
   }
+  const pdf = documentPdfUrl(chapter.pdf);
+  if (pdf) header.append(newTabLink('打开 PDF', pdf, 'chapter-source-link chapter-pdf-link'));
   content.append(header);
 
   const entries = sectionsFor(detail);

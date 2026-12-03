@@ -129,7 +129,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .article:focus { outline: 0; }
 .chapter-header { border-bottom: 1px solid var(--line); padding: .35rem 0 1.05rem; margin-bottom: 1.45rem; color: var(--green-deep); }
 .chapter-header h1 { font-size: clamp(1.72rem, 3vw, 2.7rem); letter-spacing: -.035em; line-height: 1.33; font-weight: 750; overflow-wrap: anywhere; }
+.chapter-published { display: inline-block; margin-top: .45rem; margin-inline-end: .8rem; color: var(--muted); font-size: .87rem; }
 .chapter-source-link { display: inline-block; margin-top: .45rem; color: var(--green-deep); font-size: .87rem; }
+.chapter-source-link + .chapter-pdf-link { margin-inline-start: .8rem; }
 .section-jumps {
   display: flex; flex-wrap: wrap; gap: .45rem; border-bottom: 1px solid var(--line); padding: 0 0 1.1rem;
   margin-bottom: 1.65rem;

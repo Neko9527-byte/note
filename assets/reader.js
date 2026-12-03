@@ -1,5 +1,5 @@
 import { createNotesStore } from './notes-store.js?v=3';
-import { buildChapter, element, makeChapterIndex, routeLink } from './course-reader.js?v=2';
+import { buildChapter, element, makeChapterIndex, routeLink } from './course-reader.js?v=3';
 import { noteColor, openContainers, readSelection, resolveNote, updateMarks } from './annotations.js?v=2';
 import { createChapterStore } from './chapter-store.js?v=2';
 import { createChapterEditor } from './chapter-editor.js?v=2';
@@ -17,7 +17,7 @@ const searchDialog = select('search-dialog');
 const syncDialog = select('sync-dialog');
 const figureDialog = select('figure-dialog');
 const searchInput = select('search-query');
-const courseUrl = new URL('../data/course.json?v=3', import.meta.url);
+const courseUrl = new URL('../data/course.json?v=4', import.meta.url);
 const bookmarksKey = 'gator-course:last-chapter:v1';
 const store = createNotesStore();
 
